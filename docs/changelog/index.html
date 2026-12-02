@@ -341,6 +341,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unreleased
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v058-parallel-runs-in-the-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1305,6 +1316,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#unreleased" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unreleased
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v058-parallel-runs-in-the-ui" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1634,6 +1656,11 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>User-facing changes by release. For the full commit log, see the <a href="https://github.com/voicetestdev/voicetest/releases">GitHub releases</a>.</p>
+<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Conversation nodes only move to transitions the model was offered.</strong> If the model names a node that isn't one of the current node's transitions, global nodes or go-back targets, the conversation stays on the current node and a warning is logged. Previously it moved to any node in the graph, and could also take an equation transition whose condition was false.</li>
+<li>Global nodes whose IDs contain uppercase letters can now be entered from conversation nodes.</li>
+</ul>
 <h2 id="v058-parallel-runs-in-the-ui">v0.58 — Parallel runs in the UI<a class="headerlink" href="#v058-parallel-runs-in-the-ui" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Choose how many tests run at once from the Tests tab.</strong> The <strong>Parallel</strong> selector next to <strong>Run All</strong> sets concurrency (1, 2, 4, 8 or 16) for Run All, Run Selected and Re-run, and is remembered per agent in your browser. While a parallel run is in progress the Runs tab shows how many tests are running at a time. See <a href="../features/#parallel-test-execution">Features: Parallel test execution</a>.</li>
