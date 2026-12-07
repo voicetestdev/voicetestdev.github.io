@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Every voicetest CLI command — testing, agent management, run history, snippets, exports, platform integration, and infrastructure.">
+        <meta name="description" content="Every voicetest CLI command — testing, agent management and versions, run history, imported calls, findings and fix loops, snippets, exports, platform integration, and infrastructure.">
       
       
       
@@ -447,6 +447,8 @@
       
         
       
+        
+      
     
     
     
@@ -574,6 +576,34 @@
     
   
     Import call history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/diagnose-imported-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose imported calls
   
 
     
@@ -887,6 +917,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#imported-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imported calls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-and-fix-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings and fix loops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#snippets" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1151,6 +1203,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#imported-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Imported calls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#findings-and-fix-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings and fix loops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#snippets" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1256,7 +1330,7 @@
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1"># Evaluate a structured event timeline (speech, keypad, tool, transition events)</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>voicetest<span class="w"> </span>evaluate<span class="w"> </span>-e<span class="w"> </span>events.json<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Caller pressed 1 for billing"</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># Diagnose test failures and suggest fixes</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="c1"># Diagnose test failures and check fixes against replays of the results</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>voicetest<span class="w"> </span>diagnose<span class="w"> </span>-a<span class="w"> </span>agent.json<span class="w"> </span>-t<span class="w"> </span>tests.json
 <a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>voicetest<span class="w"> </span>diagnose<span class="w"> </span>-a<span class="w"> </span>agent.json<span class="w"> </span>-t<span class="w"> </span>tests.json<span class="w"> </span>--auto-fix<span class="w"> </span>--save<span class="w"> </span>fixed_agent.json
 <a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
@@ -1296,8 +1370,29 @@
 <td><code>voicetest agent graph &lt;agent-id&gt;</code></td>
 <td>Display agent graph structure</td>
 </tr>
+<tr>
+<td><code>voicetest agent versions &lt;agent-id&gt;</code></td>
+<td>List the agent's versions, newest first</td>
+</tr>
+<tr>
+<td><code>voicetest agent version &lt;version-id&gt;</code></td>
+<td>Show one version, including its graph</td>
+</tr>
+<tr>
+<td><code>voicetest agent diff &lt;agent-id&gt; &lt;from-version-id&gt; &lt;to-version-id&gt;</code></td>
+<td>Show what changed between two versions</td>
+</tr>
+<tr>
+<td><code>voicetest agent revert &lt;version-id&gt;</code></td>
+<td>Make an earlier version current again, as a new one</td>
+</tr>
+<tr>
+<td><code>voicetest agent skill export &lt;agent&gt; [-o skill.zip]</code></td>
+<td>Export the agent's improvement skill as a zip</td>
+</tr>
 </tbody>
 </table>
+<p><code>agent update --model</code> changes the agent's current graph, so it records a version (for a linked agent, it writes the file). See <a href="../features/#agent-versions">Features: Agent versions</a>.</p>
 <h2 id="test-case-management">Test case management<a class="headerlink" href="#test-case-management" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1339,8 +1434,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>voicetest runs list &lt;agent-id&gt;</code></td>
-<td>List past test runs</td>
+<td><code>voicetest runs list &lt;agent-id&gt; [-n 20]</code></td>
+<td>List past runs</td>
+</tr>
+<tr>
+<td><code>voicetest runs list &lt;agent-id&gt; --include-fix-runs</code></td>
+<td>Also list fix-loop baseline and attempt runs, hidden by default</td>
 </tr>
 <tr>
 <td><code>voicetest runs get &lt;run-id&gt;</code></td>
@@ -1350,73 +1449,134 @@
 <td><code>voicetest runs delete &lt;run-id&gt;</code></td>
 <td>Delete a run</td>
 </tr>
+<tr>
+<td><code>voicetest runs diagnose &lt;run-id&gt; [--model ID] [--max-calls N]</code></td>
+<td>Diagnose every failing result into findings (default cap <code>[diagnosis] max_calls</code>)</td>
+</tr>
 </tbody>
 </table>
-<h2 id="snippets">Snippets<a class="headerlink" href="#snippets" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Analyze agent prompts for repeated text</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>voicetest<span class="w"> </span>snippet<span class="w"> </span>analyze<span class="w"> </span>--agent<span class="w"> </span>agent.json
+<h2 id="imported-calls">Imported calls<a class="headerlink" href="#imported-calls" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Import calls from a Retell export as a run</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>voicetest<span class="w"> </span>import-call<span class="w"> </span>--agent<span class="w"> </span>&lt;agent-id&gt;<span class="w"> </span>--transcript<span class="w"> </span>calls.json
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># List defined snippets</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>voicetest<span class="w"> </span>snippet<span class="w"> </span>list<span class="w"> </span>--agent<span class="w"> </span>agent.json
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Import with metric results judged elsewhere, keyed by call ID; those calls become pass or fail</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>voicetest<span class="w"> </span>import-call<span class="w"> </span>--agent<span class="w"> </span>&lt;agent-id&gt;<span class="w"> </span>--transcript<span class="w"> </span>calls.json<span class="w"> </span>--metrics<span class="w"> </span>metrics.json
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Create or update a snippet</span>
-<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>voicetest<span class="w"> </span>snippet<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>greeting<span class="w"> </span><span class="s2">"Hello, how can I help?"</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1"># Replace one result's metrics with externally judged ones (a JSON list)</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>voicetest<span class="w"> </span>results<span class="w"> </span>set-metrics<span class="w"> </span>&lt;result-id&gt;<span class="w"> </span>--metrics<span class="w"> </span>metrics.json
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>
-<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1"># Apply snippets to prompts</span>
-<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>voicetest<span class="w"> </span>snippet<span class="w"> </span>apply<span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--snippets<span class="w"> </span><span class="s1">'[{"name": "greeting", "text": "Hello!"}]'</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="c1"># Replay a run against the agent's current graph, judging each call again</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>voicetest<span class="w"> </span>replay<span class="w"> </span>&lt;run-id&gt;
+</code></pre></div>
+<p>See <a href="../features/#judged-imports">Features: Judged imports</a> for the metrics file format.</p>
+<h2 id="findings-and-fix-loops">Findings and fix loops<a class="headerlink" href="#findings-and-fix-loops" title="Permanent link">&para;</a></h2>
+<p><code>&lt;agent&gt;</code> is an agent ID or name.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>voicetest findings list &lt;agent&gt;</code></td>
+<td>List findings, newest first</td>
+</tr>
+<tr>
+<td><code>voicetest findings show &lt;finding-id&gt; [--version &lt;version-id&gt;]</code></td>
+<td>Show a finding with its anchors and evidence</td>
+</tr>
+<tr>
+<td><code>voicetest findings set-status &lt;status&gt; &lt;finding-id&gt;...</code></td>
+<td>Set <code>open</code> (reopen), <code>false_positive</code> or <code>wont_fix</code></td>
+</tr>
+<tr>
+<td><code>voicetest fix-loop &lt;agent&gt; --finding &lt;finding-id&gt;</code></td>
+<td>Run a fix loop in the foreground; Ctrl-C cancels</td>
+</tr>
+<tr>
+<td><code>voicetest guidelines list &lt;agent&gt; [--status proposed]</code></td>
+<td>List guidelines with their outcomes</td>
+</tr>
+<tr>
+<td><code>voicetest guidelines accept &lt;guideline-id&gt;...</code></td>
+<td>Accept proposed guidelines into the improvement skill</td>
+</tr>
+<tr>
+<td><code>voicetest guidelines retire &lt;guideline-id&gt;...</code></td>
+<td>Retire guidelines, or reject proposed ones</td>
+</tr>
+</tbody>
+</table>
+<p><code>findings list</code> filters with <code>--status</code> (repeatable), <code>--node</code>, <code>--run</code>, <code>--source</code> (<code>simulated</code>, <code>live</code>, <code>imported</code>, <code>replay</code>) and <code>--anchor-kind</code>. <code>findings show --version</code> resolves anchors against another version, marking those that no longer exist as stale.</p>
+<p><code>fix-loop</code> takes <code>--max-iterations</code> (1–10) and <code>--save</code> to make a <code>fixed</code> attempt the agent's current version, and exits 1 unless the verdict is <code>fixed</code>. It opens the database directly, so it can't run while <code>voicetest serve</code> holds the DuckDB file: stop the server, or start the loop from the web UI. See <a href="../features/#fix-loops">Features: Fix loops</a>.</p>
+<p><code>voicetest diagnose</code> (under <a href="#testing">Testing</a>) works on files instead of the database. With <code>--json</code> it prints the <code>diagnosis</code>; with <code>--auto-fix</code> it adds the loop's <code>verdict</code>, <code>stop_reason</code> and <code>evaluation_set</code>, and <code>fix_attempts</code>, each with <code>test_passed</code>, <code>verdict</code>, per-metric <code>outcomes</code> and per-call <code>calls</code>. It exits 1 unless <code>--auto-fix</code> found a <code>fixed</code> attempt, and <code>--save</code> writes only a fixed agent.</p>
+<h2 id="snippets">Snippets<a class="headerlink" href="#snippets" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Analyze agent prompts for repeated text</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>voicetest<span class="w"> </span>snippet<span class="w"> </span>analyze<span class="w"> </span>--agent<span class="w"> </span>agent.json
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># List defined snippets</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>voicetest<span class="w"> </span>snippet<span class="w"> </span>list<span class="w"> </span>--agent<span class="w"> </span>agent.json
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Create or update a snippet</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>voicetest<span class="w"> </span>snippet<span class="w"> </span><span class="nb">set</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>greeting<span class="w"> </span><span class="s2">"Hello, how can I help?"</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="c1"># Apply snippets to prompts</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>voicetest<span class="w"> </span>snippet<span class="w"> </span>apply<span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--snippets<span class="w"> </span><span class="s1">'[{"name": "greeting", "text": "Hello!"}]'</span>
 </code></pre></div>
 <h2 id="export">Export<a class="headerlink" href="#export" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>mermaid<span class="w">         </span><span class="c1"># Diagram</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>livekit<span class="w">         </span><span class="c1"># Python code</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>retell-llm<span class="w">      </span><span class="c1"># Retell LLM JSON</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>retell-cf<span class="w">       </span><span class="c1"># Retell Conversation Flow JSON</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>vapi-assistant<span class="w">  </span><span class="c1"># VAPI Assistant JSON</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>vapi-squad<span class="w">      </span><span class="c1"># VAPI Squad JSON</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>bland<span class="w">           </span><span class="c1"># Bland AI JSON</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>telnyx<span class="w">          </span><span class="c1"># Telnyx AI JSON</span>
-<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>voicetest<span class="w">       </span><span class="c1"># Voicetest JSON (.vt.json)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>mermaid<span class="w">         </span><span class="c1"># Diagram</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>livekit<span class="w">         </span><span class="c1"># Python code</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>retell-llm<span class="w">      </span><span class="c1"># Retell LLM JSON</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>retell-cf<span class="w">       </span><span class="c1"># Retell Conversation Flow JSON</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>vapi-assistant<span class="w">  </span><span class="c1"># VAPI Assistant JSON</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>vapi-squad<span class="w">      </span><span class="c1"># VAPI Squad JSON</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>bland<span class="w">           </span><span class="c1"># Bland AI JSON</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>telnyx<span class="w">          </span><span class="c1"># Telnyx AI JSON</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>voicetest<span class="w"> </span><span class="nb">export</span><span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--format<span class="w"> </span>voicetest<span class="w">       </span><span class="c1"># Voicetest JSON (.vt.json)</span>
 </code></pre></div>
 <h2 id="settings-and-platforms">Settings and platforms<a class="headerlink" href="#settings-and-platforms" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Show current settings</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>voicetest<span class="w"> </span>settings
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Set a configuration value</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>voicetest<span class="w"> </span>settings<span class="w"> </span>--set<span class="w"> </span>models.agent<span class="o">=</span>openai/gpt-4o
-<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
-<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># List available platforms with configuration status</span>
-<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>voicetest<span class="w"> </span>platforms
-<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1"># Configure platform credentials</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>voicetest<span class="w"> </span>platform<span class="w"> </span>configure<span class="w"> </span>retell<span class="w"> </span>--api-key<span class="w"> </span>sk-xxx
-<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
-<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="c1"># List agents on a remote platform</span>
-<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>voicetest<span class="w"> </span>platform<span class="w"> </span>list-agents<span class="w"> </span>retell
-<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>
-<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="c1"># Import an agent from a platform</span>
-<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>voicetest<span class="w"> </span>platform<span class="w"> </span>import<span class="w"> </span>retell<span class="w"> </span>&lt;agent-id&gt;<span class="w"> </span>-o<span class="w"> </span>imported.json
-<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>
-<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="c1"># Push a local agent to a platform</span>
-<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>voicetest<span class="w"> </span>platform<span class="w"> </span>push<span class="w"> </span>retell<span class="w"> </span>-a<span class="w"> </span>agent.json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Show current settings</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>voicetest<span class="w"> </span>settings
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Set a configuration value</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>voicetest<span class="w"> </span>settings<span class="w"> </span>--set<span class="w"> </span>models.agent<span class="o">=</span>openai/gpt-4o
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="c1"># List available platforms with configuration status</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>voicetest<span class="w"> </span>platforms
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="c1"># Configure platform credentials</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>voicetest<span class="w"> </span>platform<span class="w"> </span>configure<span class="w"> </span>retell<span class="w"> </span>--api-key<span class="w"> </span>sk-xxx
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c1"># List agents on a remote platform</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>voicetest<span class="w"> </span>platform<span class="w"> </span>list-agents<span class="w"> </span>retell
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="c1"># Import an agent from a platform</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>voicetest<span class="w"> </span>platform<span class="w"> </span>import<span class="w"> </span>retell<span class="w"> </span>&lt;agent-id&gt;<span class="w"> </span>-o<span class="w"> </span>imported.json
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="c1"># Push a local agent to a platform</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>voicetest<span class="w"> </span>platform<span class="w"> </span>push<span class="w"> </span>retell<span class="w"> </span>-a<span class="w"> </span>agent.json
 </code></pre></div>
 <h2 id="import-formats">Import formats<a class="headerlink" href="#import-formats" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># List available importers</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>voicetest<span class="w"> </span>importers
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># List available importers</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>voicetest<span class="w"> </span>importers
 </code></pre></div>
 <h2 id="json-output">JSON output<a class="headerlink" href="#json-output" title="Permanent link">&para;</a></h2>
 <p>All commands support <code>--json</code> for machine-parseable output (progress goes to stderr):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>voicetest<span class="w"> </span>--json<span class="w"> </span>agent<span class="w"> </span>list
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>voicetest<span class="w"> </span>--json<span class="w"> </span>run<span class="w"> </span>-a<span class="w"> </span>agent.json<span class="w"> </span>-t<span class="w"> </span>tests.json<span class="w"> </span>--all
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>voicetest<span class="w"> </span>--json<span class="w"> </span>snippet<span class="w"> </span>analyze<span class="w"> </span>--agent<span class="w"> </span>agent.json
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>voicetest<span class="w"> </span>--json<span class="w"> </span>agent<span class="w"> </span>list
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>voicetest<span class="w"> </span>--json<span class="w"> </span>run<span class="w"> </span>-a<span class="w"> </span>agent.json<span class="w"> </span>-t<span class="w"> </span>tests.json<span class="w"> </span>--all
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>voicetest<span class="w"> </span>--json<span class="w"> </span>snippet<span class="w"> </span>analyze<span class="w"> </span>--agent<span class="w"> </span>agent.json
 </code></pre></div>
 <h2 id="server-and-infrastructure">Server and infrastructure<a class="headerlink" href="#server-and-infrastructure" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Start REST API server with Web UI</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>voicetest<span class="w"> </span>serve
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Start infrastructure (LiveKit, Whisper, Kokoro) + backend for live calls</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>voicetest<span class="w"> </span>up
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># Stop infrastructure services</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>voicetest<span class="w"> </span>down
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Start REST API server with Web UI</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>voicetest<span class="w"> </span>serve
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Start infrastructure (LiveKit, Whisper, Kokoro) + backend for live calls</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>voicetest<span class="w"> </span>up
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Stop infrastructure services</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>voicetest<span class="w"> </span>down
 </code></pre></div>
 <table>
 <thead>

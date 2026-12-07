@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="How voicetest is structured — the AgentGraph IR, the conversation engine, and how tests, runs, and storage fit together.">
+        <meta name="description" content="How voicetest is structured — the AgentGraph IR, the conversation engine, agent versions, the fix loop, and how tests, runs, and storage fit together.">
       
       
       
@@ -447,6 +447,8 @@
       
         
       
+        
+      
     
     
     
@@ -574,6 +576,34 @@
     
   
     Import call history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/diagnose-imported-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose imported calls
   
 
     
@@ -824,6 +854,28 @@
     <span class="md-ellipsis">
       
         Storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnosis-and-fix-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnosis and fix loops
       
     </span>
   </a>
@@ -1107,6 +1159,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#agent-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diagnosis-and-fix-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnosis and fix loops
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#layered-structure" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1156,21 +1230,22 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>              └────────────────────┬────────────────────┘
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                                   │
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>              ┌────────────────────▼────────────────────┐
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  Services    │  agents · runs · diagnosis · snippets   │
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>              └────────────────────┬────────────────────┘
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>                                   │
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>                       ┌───────────┼───────────┐
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                       ▼           ▼           ▼
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>  Core             Importers     Engine     Exporters
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>                       │       + Judges        ▲
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>                       │           │           │
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>                       └──▶ AgentGraph IR ◀────┘
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>                                   │
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>                                   ▼
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>                              TestResult
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>                                   │
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>                                   ▼
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  Storage           DuckDB  (.voicetest/data.duckdb)
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  Services    │ agents · versions · runs · findings ·   │
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>              │ fix loops · guidelines · snippets       │
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>              └────────────────────┬────────────────────┘
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>                                   │
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                       ┌───────────┼───────────┐
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>                       ▼           ▼           ▼
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  Core             Importers     Engine     Exporters
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>                       │       + Judges        ▲
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>                       │           │           │
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>                       └──▶ AgentGraph IR ◀────┘
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>                                   │
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>                                   ▼
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>                              TestResult
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>                                   │
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>                                   ▼
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  Storage           DuckDB  (.voicetest/data.duckdb)
 </code></pre></div>
 <p>The surfaces are thin wrappers — CLI commands, REST handlers, the interactive shell, and the Claude Code plugin all delegate to the <strong>service layer</strong>. Services orchestrate the <strong>core</strong> components: importers parse platform configs into the IR, exporters render the IR out to other formats, the engine drives an IR through a conversation, and judges evaluate the resulting transcripts. Everything persists to DuckDB through a shared repository layer.</p>
 <h2 id="the-agentgraph-ir">The AgentGraph IR<a class="headerlink" href="#the-agentgraph-ir" title="Permanent link">&para;</a></h2>
@@ -1225,6 +1300,69 @@
 </tbody>
 </table>
 <p>Imported and replay runs share the same tables as simulated runs, with status differentiation (<code>status="imported"</code> vs <code>status="pass"|"fail"|"error"</code>).</p>
+<p>Each run records its purpose (<code>test</code>, <code>import</code>, <code>live</code>, <code>replay</code>, <code>fix_baseline</code> or <code>fix_attempt</code>), the agent version it ran against, and a hash of the metrics configuration it was judged with. Findings, their anchors and evidence, fix loops and attempts, guidelines and skill revisions have tables of their own.</p>
+<h2 id="agent-versions">Agent versions<a class="headerlink" href="#agent-versions" title="Permanent link">&para;</a></h2>
+<p><code>AgentVersionService</code> is the only way an agent's graph is written. Every write (import, edit, saved fix, revert, migration) goes through <code>commit()</code>, which applies the change to the current graph and stores the result as a new immutable, numbered version, then moves <code>agents.current_version_id</code>. Identical content (by hash of the canonical graph JSON) records nothing. Writes for one agent are serialised, by a row lock on PostgreSQL and a per-agent lock on DuckDB.</p>
+<p>Fix attempts create <code>candidate</code> versions with <code>create_candidate()</code>; they are never current and never written to disk. <code>promote()</code> saves an attempt's changes on top of the current version, re-applying them if the agent moved on, and <code>revert()</code> copies an earlier version's content into a new one.</p>
+<p>For an agent linked to a file, the file is the source of truth and versions keep its exact bytes. Loading the agent compares the file with its current version and records a <code>file</code> version if it changed outside voicetest. Saving re-exports the graph, checks that it re-imports to the same graph, refuses if the file changed meanwhile, and replaces the file atomically. Formats with no JSON exporter are read-only.</p>
+<h2 id="diagnosis-and-fix-loops">Diagnosis and fix loops<a class="headerlink" href="#diagnosis-and-fix-loops" title="Permanent link">&para;</a></h2>
+<p>The pure logic lives in the <code>voicetest/rsi</code> package, free of storage and transport:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formatting.py</code></td>
+<td>Agent graph text for the diagnosis prompt, with an anchor label on each editable text</td>
+</tr>
+<tr>
+<td><code>anchors.py</code></td>
+<td>Resolve, edit and parse anchors against an agent graph</td>
+</tr>
+<tr>
+<td><code>apply.py</code></td>
+<td>Apply proposed text changes, reporting what was applied and why the rest was skipped</td>
+</tr>
+<tr>
+<td><code>evidence.py</code></td>
+<td>Verify evidence quotes against the turns they cite</td>
+</tr>
+<tr>
+<td><code>metrics.py</code></td>
+<td>Each metric result's kind, stable key and the criterion to judge it again</td>
+</tr>
+<tr>
+<td><code>compare.py</code></td>
+<td>Compare metrics between baseline and patched replays, and decide an attempt's verdict</td>
+</tr>
+<tr>
+<td><code>divergence.py</code></td>
+<td>Where a replay departs from its baseline replay</td>
+</tr>
+<tr>
+<td><code>loop.py</code></td>
+<td><code>FixLoop</code>: baseline, attempts, revision and stopping, over an abstract store</td>
+</tr>
+<tr>
+<td><code>diff.py</code></td>
+<td>Text-level differences between two agent graphs</td>
+</tr>
+<tr>
+<td><code>coverage.py</code></td>
+<td>Which nodes and edges results reached, and where findings sit</td>
+</tr>
+<tr>
+<td><code>skill.py</code></td>
+<td>Render the per-agent improvement skill</td>
+</tr>
+</tbody>
+</table>
+<p>Services wrap it with storage: <code>DiagnosisService</code> calls the judge, <code>FindingService</code> stores findings and evidence, <code>FixLoopService</code> builds a loop's evaluation set and job, <code>Replayer</code> replays calls, and <code>GuidelineService</code> proposes guidelines and renders the skill.</p>
+<p><code>FixLoopRunner</code> drives one queued job through <code>FixLoop</code>. The REST endpoint schedules it as a background task; <code>voicetest fix-loop</code> runs it in the foreground. Replays are stored as runs with purpose <code>fix_baseline</code> and <code>fix_attempt</code>. Cancellation goes through <code>RunCoordinator</code>, which keeps a cancel flag per loop running in the process; the <code>cancelling</code> status is also stored, so a cancel from another process is seen before the next replay. A heartbeat marks a loop whose process stopped as <code>error</code>. Each change of state is published as a <code>fix_loop_updated</code> event on the agent's runs feed (<code>/api/agents/{id}/runs/ws</code>), which the UI uses for the live fix-loop chip.</p>
 <p>The Web UI, REST API, and CLI all read and write through the same repository layer; no surface holds private state.</p>
 <h2 id="layered-structure">Layered structure<a class="headerlink" href="#layered-structure" title="Permanent link">&para;</a></h2>
 <table>
@@ -1250,6 +1388,10 @@
 <tr>
 <td><strong>Judges</strong></td>
 <td>Evaluate TestResult transcripts against metrics (LLM) or rules (deterministic)</td>
+</tr>
+<tr>
+<td><strong>RSI</strong></td>
+<td>Diagnosis formatting, anchors, fix application, comparison and the fix loop</td>
 </tr>
 <tr>
 <td><strong>Services</strong></td>

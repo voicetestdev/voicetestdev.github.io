@@ -16,7 +16,7 @@
         <link rel="prev" href="../diagnose-failing-test/">
       
       
-        <link rel="next" href="../regression-test-prompt-changes/">
+        <link rel="next" href="../diagnose-imported-calls/">
       
       
         
@@ -449,6 +449,8 @@
       
         
       
+        
+      
     
     
     
@@ -706,6 +708,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagnose-imported-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose imported calls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1192,6 +1222,7 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span>&gt;<span class="w"> </span>prod-calls.json
 </code></pre></div>
 <p>Voicetest accepts the single-call shape, the post-call webhook envelope, and the v3 <code>{items, pagination_key, has_more}</code> list envelope — as a single object or an array.</p>
+<p>List Calls (v3) leaves out transcripts, so use it to collect call IDs and fetch each call with <code>GET /v2/get-call/{call_id}</code>, or save the <code>call_ended</code>/<code>call_analyzed</code> webhook payloads. Calls that include <code>transcript_with_tool_calls</code> keep their node transitions, tool calls and dynamic variables.</p>
 </div>
 </div>
 </div>
@@ -1203,6 +1234,7 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Imported 312 conversation(s) into run prod-2026-05-08</span>
 </code></pre></div>
 <p>Each call becomes a <code>Result</code> inside one <code>Run</code>, with <code>status="imported"</code>. The run renders in the UI alongside your simulated runs and is fully searchable.</p>
+<p>If you judged the calls elsewhere, add <code>--metrics metrics.json</code> to import the judgements too: those calls become <code>pass</code> or <code>fail</code> and can be diagnosed. See <a href="../diagnose-imported-calls/">Diagnose and fix imported calls</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Redact PII before ingest</p>
 <p>Voicetest does not redact transcripts at import time. If your calls contain personal data, redact in the dump file <em>before</em> running <code>import-call</code>.</p>
@@ -1267,6 +1299,7 @@
 <li><a href="https://voicetest.dev/blog/replay-production-call-transcripts-voice-agent-regression/">Replay Production Call Transcripts (blog post)</a> — narrative walkthrough</li>
 <li><a href="../../features/#transcript-import-replay">Features: Transcript import &amp; replay</a> — full reference for the import + replay APIs</li>
 <li><a href="../regression-test-prompt-changes/">Regression-test prompt changes</a> — the synthetic-suite version of the same loop</li>
+<li><a href="../diagnose-imported-calls/">Diagnose and fix imported calls</a> — import calls with their judgements, then diagnose and fix the failures</li>
 </ul>
 
 

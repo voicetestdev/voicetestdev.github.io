@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Format conversion, platform integration, snippets, global metrics, diagnosis, audio evaluation, live audio testing, decomposition, caching, and transcript replay.">
+        <meta name="description" content="Format conversion, platform integration, snippets, global metrics, diagnosis and fix loops, agent versions, audio evaluation, live audio testing, decomposition, caching, and transcript replay.">
       
       
       
@@ -447,6 +447,8 @@
       
         
       
+        
+      
     
     
     
@@ -574,6 +576,34 @@
     
   
     Import call history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/diagnose-imported-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose imported calls
   
 
     
@@ -971,10 +1001,99 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#diagnosis-auto-fix" class="md-nav__link">
+  <a href="#diagnosis-findings" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Diagnosis &amp; auto-fix
+        Diagnosis &amp; findings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagnosis &amp; findings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagnosing-a-whole-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnosing a whole run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#findings-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings tab
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fix-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix loops
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fix loops">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attempts-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attempts timeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#improvement-skill-guidelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improvement skill &amp; guidelines
       
     </span>
   </a>
@@ -1053,6 +1172,17 @@
     <span class="md-ellipsis">
       
         Supported formats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#judged-imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Judged imports
       
     </span>
   </a>
@@ -1223,10 +1353,99 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#diagnosis-auto-fix" class="md-nav__link">
+  <a href="#diagnosis-findings" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Diagnosis &amp; auto-fix
+        Diagnosis &amp; findings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Diagnosis &amp; findings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#diagnosing-a-whole-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Diagnosing a whole run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#findings-tab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings tab
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fix-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fix loops
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fix loops">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#attempts-timeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Attempts timeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-the-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From the CLI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-versions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent versions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#improvement-skill-guidelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Improvement skill &amp; guidelines
       
     </span>
   </a>
@@ -1305,6 +1524,17 @@
     <span class="md-ellipsis">
       
         Supported formats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#judged-imports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Judged imports
       
     </span>
   </a>
@@ -1515,27 +1745,98 @@
 <li>Brand voice consistency across all conversations</li>
 <li>Safety guardrails and content policy adherence</li>
 </ul>
-<h2 id="diagnosis-auto-fix">Diagnosis &amp; auto-fix<a class="headerlink" href="#diagnosis-auto-fix" title="Permanent link">&para;</a></h2>
-<p>When a test fails, voicetest can diagnose the root cause and suggest concrete prompt changes to fix it. Available from the CLI and the Web UI.</p>
-<p><strong>CLI:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># One-shot: print fault location and proposed prompt change</span>
+<h2 id="diagnosis-findings">Diagnosis &amp; findings<a class="headerlink" href="#diagnosis-findings" title="Permanent link">&para;</a></h2>
+<p>When a result fails — a simulated test, a live call, or an imported call judged elsewhere — voicetest can diagnose the root cause: where in the agent the fault sits and which transcript turns show it. Only failed metrics are diagnosed.</p>
+<p>Every diagnosis is stored as a <strong>finding</strong>:</p>
+<ul>
+<li><strong>Root cause</strong> — one or two sentences in plain English.</li>
+<li><strong>Anchors</strong> — where the fault is: the general prompt, a node prompt, an edge condition, a global node's entry or go-back condition, a snippet, a missing edge, or a dynamic variable. An anchor whose node, edge or snippet no longer exists in the version you're looking at is shown as <strong>stale</strong>.</li>
+<li><strong>Evidence</strong> — one row per failed metric and result, with the quoted turns. Quotes that don't appear in the turn they cite are dropped.</li>
+<li><strong>Status</strong> — <code>open</code>, <code>fix_proposed</code>, <code>fixed</code>, <code>not_reproduced</code>, <code>false_positive</code> or <code>wont_fix</code>. A fix loop sets the first four; you set <code>false_positive</code> and <code>wont_fix</code>, and can reopen any finding.</li>
+</ul>
+<p>A finding records the agent version and judge model it was diagnosed with. Dynamic variables can be blamed but never fixed, since their values come from the caller's own systems.</p>
+<p>In the Runs tab, <strong>Diagnose</strong> is offered on any failing result, imported calls included. The diagnosis panel summarises the finding and links to it; <strong>Start fix loop</strong> (or <strong>Diagnose &amp; fix</strong> in one step) starts a <a href="#fix-loops">fix loop</a>. Through the API, <code>POST /api/results/{id}/diagnose</code> diagnoses a stored result, and <code>POST /api/agents/{id}/diagnose</code> also takes a transcript with metric results from <code>/api/evaluate</code>.</p>
+<h3 id="diagnosing-a-whole-run">Diagnosing a whole run<a class="headerlink" href="#diagnosing-a-whole-run" title="Permanent link">&para;</a></h3>
+<p><strong>Diagnose failures (N)</strong> on a run's header, <code>voicetest runs diagnose RUN_ID</code> or <code>POST /api/runs/{id}/diagnose</code> diagnoses every failing result in the run, up to <code>[diagnosis] max_calls</code>. Failures with the same root cause at the same place become one finding with an evidence row per result, or are added as evidence to a matching open finding. No fix is suggested until a fix loop starts. If a finding groups failures that turn out to have different causes, <strong>split</strong> it: the evidence rows you pick move to a new open finding.</p>
+<h3 id="findings-tab">Findings tab<a class="headerlink" href="#findings-tab" title="Permanent link">&para;</a></h3>
+<p>The agent's <strong>Findings</strong> tab lists its findings, with a count badge and a badge for open ones.</p>
+<ul>
+<li><strong>Summary cards</strong> — total, open, fix proposed, fixed and not reproduced; click one to filter by it.</li>
+<li><strong>Views</strong> — All findings, By run, or By node.</li>
+<li><strong>Filters</strong> — text, status, anchor kind, node, run and source (simulated, live, imported, replay). Filters are remembered per browser.</li>
+<li><strong>Table</strong> — status pill, root cause, anchor chips (stale anchors styled as such) and an <strong>Evidence: N</strong> chip. <strong>Select</strong> mode changes the status of several findings at once.</li>
+<li><strong>Row actions</strong> — <strong>Retest</strong> starts a fix loop, after confirming the evaluation set's size and an estimate of LLM calls; <strong>Diagnose again</strong>; <strong>Open on plot</strong>.</li>
+</ul>
+<p>A finding's page (<code>#/agent/{id}/findings/{fid}</code>) shows its evidence quotes (withdrawn ones struck through), anchors, <strong>Split</strong>, the attempts timeline, and the guidelines used or proposed for it, which you can accept, reject or edit. A <code>not_reproduced</code> finding explains that the failure didn't recur in the baseline replay, and offers <strong>Mark false positive</strong> and <strong>Won't fix</strong>.</p>
+<p>The CLI has the same triage: <code>voicetest findings list</code>, <code>findings show</code> and <code>findings set-status</code>. See the <a href="../cli/#findings-and-fix-loops">CLI reference</a>.</p>
+<h2 id="fix-loops">Fix loops<a class="headerlink" href="#fix-loops" title="Permanent link">&para;</a></h2>
+<p>A fix loop checks proposed fixes for a finding by replaying recorded calls. It runs on the server: start it with <strong>Start fix loop</strong> or <strong>Diagnose &amp; fix</strong> on a failing result, <strong>Retest</strong> on a finding, <code>voicetest fix-loop AGENT --finding ID</code>, or <code>POST /api/agents/{id}/fix-loops</code>.</p>
+<ol>
+<li><strong>Evaluation set</strong> — the finding's calls (targets) plus, by default, the other calls in the same runs, sampled deterministically down to <code>[diagnosis] max_calls</code>. Calls with no metrics that can be judged again (rule metrics such as <code>includes:</code> or <code>pattern:</code>) are left out.</li>
+<li><strong>Baseline</strong> — every call is replayed against the agent's current version and judged. If every target metric passes, the verdict is <code>not_reproduced</code> and no fix is tried: voicetest's engine is not your production agent, so it only compares its own replays with each other.</li>
+<li><strong>Attempts</strong> — each attempt applies a fix to the base version as a <code>candidate</code> version, replays the same calls against it, and compares every metric on every call with its baseline replay. A metric <strong>regressed</strong> if it passed and now fails, or its score fell by more than the score tolerance (<code>[diagnosis] score_tolerance</code>, default 0.1); it <strong>improved</strong> the other way round; anything else is unchanged.</li>
+<li><strong>Revise</strong> — the next attempt sees every earlier attempt. The loop stops at <code>fixed</code>, at the iteration cap (default 3), when a revision would produce an agent it already tried, or when cancelled.</li>
+</ol>
+<p>Each attempt gets a verdict:</p>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regressed</code></td>
+<td>A metric on any call in the evaluation set regressed. The attempt is rejected.</td>
+</tr>
+<tr>
+<td><code>fixed</code></td>
+<td>Every target metric now passes, with no regressions.</td>
+</tr>
+<tr>
+<td><code>improved</code></td>
+<td>Some metric improved, on a target or any other call, but not every target passes.</td>
+</tr>
+<tr>
+<td><code>no_change</code></td>
+<td>Nothing improved.</td>
+</tr>
+<tr>
+<td><code>not_reproduced</code></td>
+<td>(Loop only.) The target failures passed in the baseline, so nothing was tried.</td>
+</tr>
+</tbody>
+</table>
+<p>A replay follows the recorded user turns, so once the patched agent replies differently they may no longer fit. Each call records where its replay departed from the baseline; a regression on a call whose node path or tool calls diverged before the judged turn is reported but doesn't reject the attempt. Reworded replies alone don't count as divergence.</p>
+<div class="admonition note">
+<p class="admonition-title">Keep the LLM cache on</p>
+<p>With the <a href="#llm-response-cache">response cache</a> on, unchanged turns replay identically in the baseline and the attempt. With it off, every call is re-sampled and verdicts are noisier; the loop records this and the UI and CLI warn about it.</p>
+</div>
+<p>Nothing becomes current until you save it. <strong>Save fix</strong> (<code>POST /api/fix-attempts/{id}/save</code>, or <code>voicetest fix-loop --save</code> for a <code>fixed</code> attempt) makes the attempt the agent's new version and marks the finding <code>fixed</code> if its verdict was. If the agent changed since the attempt started, the changes are re-applied to the current version and the attempt is marked as needing a recheck; if they no longer apply, the save is refused (409) with the conflicting changes, and you can <strong>Retest</strong> on the current version.</p>
+<h3 id="attempts-timeline">Attempts timeline<a class="headerlink" href="#attempts-timeline" title="Permanent link">&para;</a></h3>
+<p>A finding's page shows each attempt: the changes applied and those skipped with their reason (text not found, found more than once, inside a snippet or a dynamic variable value, and so on), the verdict, token usage, and one row per call with its baseline and patched outcome, where it diverged, and links to both results. Compare baseline and patched runs here; there is no separate run comparison view. A warning shows when the loop ran with the cache off.</p>
+<p>While a loop runs, a chip above the agent tabs shows its progress with <strong>Cancel</strong>; it is restored after a reload. Fix-loop baseline and attempt runs are hidden from the Runs list and count; <strong>Show fix runs</strong> (or <code>voicetest runs list --include-fix-runs</code>) shows them.</p>
+<h3 id="from-the-cli">From the CLI<a class="headerlink" href="#from-the-cli" title="Permanent link">&para;</a></h3>
+<p><code>voicetest diagnose</code> works on agent and test files without the database:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Print the root cause, fault locations and proposed change</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>voicetest<span class="w"> </span>diagnose<span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--tests<span class="w"> </span>tests.json<span class="w"> </span>--test<span class="w"> </span><span class="s2">"Schedules an appointment"</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Auto-fix loop: propose, apply, re-run until pass or iteration cap</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Run the fix loop over the results' calls, and write a fixed agent</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>voicetest<span class="w"> </span>diagnose<span class="w"> </span>--agent<span class="w"> </span>agent.json<span class="w"> </span>--tests<span class="w"> </span>tests.json<span class="w"> </span>--all<span class="w"> </span><span class="se">\</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span>--auto-fix<span class="w"> </span>--max-iterations<span class="w"> </span><span class="m">5</span><span class="w"> </span>--save<span class="w"> </span>fixed_agent.json
 </code></pre></div>
-<p><code>--save</code> writes the fixed graph; the original <code>agent.json</code> is untouched.</p>
-<p><strong>Web UI:</strong></p>
-<ol>
-<li><strong>Diagnose</strong> — Click "Diagnose" on a failed result. The LLM analyzes the graph, transcript, and failed metrics to identify fault locations and root cause.</li>
-<li><strong>Review &amp; Edit</strong> — Proposed changes are shown as editable textareas. Modify the suggested text before applying.</li>
-<li><strong>Apply &amp; Test</strong> — Click "Apply &amp; Test" to apply changes to a copy of the graph and rerun the test. A score comparison table shows original vs. new scores with deltas.</li>
-<li><strong>Iterate</strong> — If not all metrics pass, click "Try Again" to revise the fix based on the latest results.</li>
-<li><strong>Save</strong> — Click "Save Changes" to persist the fix to the agent graph.</li>
-</ol>
-<p><strong>Auto-Fix Mode</strong> in the UI runs the same loop without prompting between iterations. Configure stop condition ("On improvement" or "When all pass") and max iterations (1–10, default 3).</p>
-<p>For a full walkthrough including what diagnose is good and bad at, see the <a href="../recipes/diagnose-failing-test/">Diagnose a failing test recipe</a>.</p>
+<p><code>--auto-fix</code> replays the failing test and the other tests as a baseline and checks each attempt against it, as above. <code>--save</code> writes the agent only when an attempt is <code>fixed</code>; <code>agent.json</code> is untouched.</p>
+<p>For a full walkthrough, see the <a href="../recipes/diagnose-failing-test/">Diagnose a failing test recipe</a>; for production calls, see <a href="../recipes/diagnose-imported-calls/">Diagnose and fix imported calls</a>.</p>
+<h2 id="agent-versions">Agent versions<a class="headerlink" href="#agent-versions" title="Permanent link">&para;</a></h2>
+<p>Every change to a stored agent is saved as a numbered, immutable version: imports, edits in the UI or API, <code>agent update --model</code>, saved fixes, reverts, and migrations. Each records its origin (<code>import</code>, <code>edit</code>, <code>file</code>, <code>fix</code>, <code>revert</code>, <code>migration</code>), who made it (<code>ui</code>, <code>api</code> or <code>cli</code>) and, for a saved fix, the finding it fixed. Saving identical content creates no version. Runs record the version they ran against.</p>
+<p>For an agent <strong>linked to a file</strong>, the file stays the source of truth. Each version keeps the file's exact bytes, edits made outside voicetest are recorded as <code>file</code> versions the next time the agent is loaded, and saves are written atomically. Linked files in a format voicetest can't write back (for example VAPI or LiveKit) are read-only.</p>
+<p>The <strong>History</strong> view under the Agent tab (<code>#/agent/{id}/config/history</code>) lists versions (<code>v&lt;number&gt;</code>, origin, who made it, and the linked finding). Pick two to diff them (<code>#/agent/{id}/config/history/{a}..{b}</code>); the diff is also drawn on the plot. <strong>Revert</strong> makes an earlier version current again as a new <code>revert</code> version, restoring a linked file byte for byte; it is disabled, with the reason, for read-only linked agents. A strip above the agent tabs shows the current version, the judge model and any running fix loop.</p>
+<p>From the CLI: <code>voicetest agent versions</code>, <code>agent version</code>, <code>agent diff</code> and <code>agent revert</code>.</p>
+<h2 id="improvement-skill-guidelines">Improvement skill &amp; guidelines<a class="headerlink" href="#improvement-skill-guidelines" title="Permanent link">&para;</a></h2>
+<p>Each agent has an <strong>improvement skill</strong>, an <a href="https://agentskills.io">Agent Skills</a> skill that tells an LLM how to diagnose and fix this agent. It holds generic guidance and a summary of the agent (<code>SKILL.md</code>), the agent's accepted guidelines (<code>references/guidelines.md</code>), and notes written by people (<code>references/notes.md</code>). It is for improving the agent and is never given to the agent itself.</p>
+<p><strong>Guidelines</strong> are proposed when findings close: a false positive proposes a <code>judge_caution</code> for its metric, a saved fix a <code>fix_pattern</code> at the anchor it changed, a <code>not_reproduced</code> finding a <code>replay_gap</code>, and a regressing attempt an <code>avoid</code>. They are never accepted automatically. Active guidelines that match a failure's agent, metrics or nodes are given to later diagnoses and fixes, and each guideline reports how attempts that used it turned out.</p>
+<p>The <strong>Improvement skill</strong> panel in the Findings tab renders the skill's files, edits the notes, exports the skill as a zip, and lists guidelines with their stats to accept, reject, retire or edit. From the CLI: <code>voicetest guidelines list|accept|retire</code> and <code>voicetest agent skill export</code>. With <code>[diagnosis] write_skill_to_disk</code>, a linked agent's skill is also written next to the file whenever it changes (<code>agent.improve/</code> for <code>agent.json</code>).</p>
 <h2 id="audio-evaluation">Audio evaluation<a class="headerlink" href="#audio-evaluation" title="Permanent link">&para;</a></h2>
 <p>Text-only evaluation has a blind spot: when an agent produces "415-555-1234", an LLM judge sees correct digits and passes. But TTS might speak it as "four hundred fifteen, five hundred fifty-five..." — which a caller can't use. Audio evaluation catches these issues by round-tripping agent messages through TTS/STT and judging what would actually be <em>heard</em>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Conversation runs normally (text-only)
@@ -1634,8 +1935,15 @@
 <td><code>POST /api/agents/{id}/import-call</code> (multipart)</td>
 </tr>
 <tr>
+<td><strong>Judge calls</strong></td>
+<td>Attach metric results judged elsewhere to imported calls, making them <code>pass</code> or <code>fail</code></td>
+<td>—</td>
+<td><code>import-call --metrics m.json</code>, <code>voicetest results set-metrics &lt;result-id&gt; --metrics m.json</code></td>
+<td><code>metrics</code> part of <code>import-call</code>, <code>POST /api/results/{id}/metrics</code></td>
+</tr>
+<tr>
 <td><strong>Replay</strong></td>
-<td>Drive a fresh conversation against the agent's current graph using a source Run's user turns as a script</td>
+<td>Drive a fresh conversation against the agent's current graph using a source Run's user turns as a script, then judge it again</td>
 <td>"Replay" button on the run detail page</td>
 <td><code>voicetest replay &lt;run-id&gt;</code></td>
 <td><code>POST /api/runs/{id}/replay</code></td>
@@ -1655,16 +1963,66 @@
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">  </span><span class="nt">"end_timestamp"</span><span class="p">:</span><span class="w"> </span><span class="mi">1700000060000</span>
 <a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="p">}</span>
 </code></pre></div>
-<p>The adapter maps Retell's <code>role: "agent"</code> → <code>role: "assistant"</code> (voicetest convention) and ignores word-level timing details.</p>
+<p>The adapter maps Retell's <code>role: "agent"</code> → <code>role: "assistant"</code> (voicetest convention). Retell's List Calls (v3) omits transcripts, so import Get Call objects or <code>call_ended</code>/<code>call_analyzed</code> webhook payloads.</p>
+<p>When a call has <code>transcript_with_tool_calls</code>, it is read instead of <code>transcript_object</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent</code> / <code>user</code> utterance</td>
+<td>An assistant or user message, tagged with the node it was spoken in; consecutive utterances by the same speaker are merged</td>
+</tr>
+<tr>
+<td><code>node_transition</code></td>
+<td>A transition message keeping <code>transition_type</code> (<code>normal</code>, <code>global</code>, <code>global_go_back</code>, <code>interrupt_go_back</code>); the result's <code>nodes_visited</code></td>
+</tr>
+<tr>
+<td><code>tool_call_invocation</code> + <code>tool_call_result</code></td>
+<td>One tool message with the tool name, parsed arguments and result, paired by <code>tool_call_id</code></td>
+</tr>
+<tr>
+<td><code>dtmf</code></td>
+<td>A user message <code>[DTMF 1]</code></td>
+</tr>
+<tr>
+<td><code>sms</code></td>
+<td>A user message marked <code>sms</code></td>
+</tr>
+<tr>
+<td><code>injected</code></td>
+<td>A system message</td>
+</tr>
+<tr>
+<td><code>transfer_target</code> utterance</td>
+<td>A user message marked as the transfer target, which replays skip</td>
+</tr>
+</tbody>
+</table>
+<p>Node IDs match the agent's because the Retell conversation-flow importer keeps Retell's node IDs. <code>retell_llm_dynamic_variables</code> become the result's dynamic variables, used when it is replayed; <code>call_id</code> is kept as <code>call_ref</code>, and <code>agent_version</code> and <code>collected_dynamic_variables</code> are kept in <code>source_metadata</code>.</p>
+<h3 id="judged-imports">Judged imports<a class="headerlink" href="#judged-imports" title="Permanent link">&para;</a></h3>
+<p>Pass <code>--metrics</code> (CLI) or a <code>metrics</code> file part (REST) holding metric results keyed by call ID:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">"call_abc123"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="p">{</span><span class="nt">"metric"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Agent tells the caller when the refund will arrive"</span><span class="p">,</span><span class="w"> </span><span class="nt">"passed"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nt">"score"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="p">,</span><span class="w"> </span><span class="nt">"threshold"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7</span><span class="p">,</span><span class="w"> </span><span class="nt">"reasoning"</span><span class="p">:</span><span class="w"> </span><span class="s2">"No timeline given."</span><span class="p">}</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="p">]</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">}</span>
+</code></pre></div>
+<p>Each metric needs <code>metric</code> and either <code>passed</code> or <code>score</code> with <code>threshold</code>. They are stored with <code>kind</code> <code>external</code>; <code>criterion</code>, the text used to judge it again on replay, defaults to the metric name. A call with metrics is <code>pass</code> or <code>fail</code>; one without stays <code>imported</code>. <code>POST /api/results/{id}/metrics</code> with <code>{"metrics": [...]}</code> replaces an existing result's metrics the same way.</p>
 <p>Other platforms (VAPI, LiveKit, Telnyx, Bland) are <strong>not yet supported</strong> — <code>--format</code> is parameterized so adapters can be added without breaking changes.</p>
 <h3 id="data-model">Data model<a class="headerlink" href="#data-model" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Imported run</strong> — a <code>Run</code> whose <code>Result</code>s have <code>status="imported"</code>, <code>test_case_id=null</code>, <code>call_id=null</code>. Each Result holds one call's transcript.</li>
-<li><strong>Replay run</strong> — a <code>Run</code> produced by replaying a source Run. Results have <code>status="pass"</code> (replay results are passive captures of live behavior; judging happens later when metrics are configured).</li>
+<li><strong>Replay run</strong> — a <code>Run</code> produced by replaying a source Run, with purpose <code>replay</code>. Each Result links to the result it replayed (<code>source_result_id</code>) and is judged with that result's metrics that can be judged again: LLM metrics, external metrics, and global metrics (with the criterion and threshold now in the agent's metrics settings). Rule metrics are not judged again. A replay with nothing to judge keeps <code>imported</code> for an imported source, else <code>pass</code>.</li>
 </ul>
 <p>Both kinds render in the existing runs UI alongside simulated runs. The runs list shows an "imported" badge for runs whose Results are all imported.</p>
 <h3 id="replay-semantics">Replay semantics<a class="headerlink" href="#replay-semantics" title="Permanent link">&para;</a></h3>
-<p><code>ScriptedUserSimulator</code> yields the source's recorded user turns in order. The live agent's responses replace the recorded ones; the source's agent turns are not used. If the live agent diverges from the recorded conversation, the next recorded user turn may not fit perfectly — the replay continues anyway, since the conversation as a whole still produces a transcript you can judge.</p>
+<p><code>POST /api/runs/{id}/replay</code> starts the replay in the background and returns the new run's <code>id</code>, <code>agent_id</code>, <code>started_at</code>, <code>test_count</code> and <code>concurrency</code>; progress arrives over the run WebSocket like a test run. <code>voicetest replay</code> waits for it to finish. A call whose replay fails is recorded as an <code>error</code> result and the rest carry on. Audio evaluation is off for replays.</p>
+<p>Simulated test results are rerun from their test case. For other results, <code>ScriptedUserSimulator</code> yields the source's recorded user turns in order, with the source's dynamic variables. The live agent's responses replace the recorded ones; the source's agent turns are not used. If the live agent diverges from the recorded conversation, the next recorded user turn may not fit perfectly — the replay continues anyway, since the conversation as a whole still produces a transcript you can judge.</p>
 <p>Replay is <strong>best-effort</strong>: there is no LLM-based divergence handling in v1.</p>
 <h3 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h3>
 <ul>
@@ -1675,7 +2033,7 @@
 </ul>
 <p>For the workflow walkthrough, see the <a href="../recipes/import-call-history/">Import call history recipe</a>.</p>
 <h2 id="web-ui">Web UI<a class="headerlink" href="#web-ui" title="Permanent link">&para;</a></h2>
-<p><code>voicetest serve</code> starts a local server at <a href="http://localhost:8000">http://localhost:8000</a> with visual surfaces for every feature on this page — graph visualization, test management, streaming transcripts, run history, side-by-side run comparison, diagnosis, audio evaluation, and settings.</p>
+<p><code>voicetest serve</code> starts a local server at <a href="http://localhost:8000">http://localhost:8000</a> with visual surfaces for every feature on this page — graph visualization, test management, streaming transcripts, run history, findings and fix loops, agent version history, audio evaluation, and settings.</p>
 <p>The REST API lives at <a href="http://localhost:8000/api">http://localhost:8000/api</a>. Full API documentation: <a href="https://voicetest.dev/api/">voicetest.dev/api</a>.</p>
 <p>Data is persisted to <code>.voicetest/data.duckdb</code> (override with <code>VOICETEST_DB_PATH</code>).</p>
 
