@@ -3,7 +3,7 @@
   "info": {
     "title": "voicetest",
     "description": "Voice agent test harness API",
-    "version": "0.58"
+    "version": "0.59"
   },
   "paths": {
     "/api/health": {
@@ -11,17 +11,45 @@
         "summary": "Health",
         "description": "Health check endpoint.",
         "operationId": "health_api_health_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "additionalProperties": {
                     "type": "string"
                   },
-                  "type": "object",
                   "title": "Response Health Api Health Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -34,17 +62,45 @@
         "summary": "List Importers",
         "description": "List available importers.",
         "operationId": "list_importers_api_importers_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/ImporterInfo"
                   },
-                  "type": "array",
                   "title": "Response List Importers Api Importers Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -57,17 +113,45 @@
         "summary": "List Exporters",
         "description": "List available export formats.",
         "operationId": "list_exporters_api_exporters_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/ExportFormatInfo"
                   },
-                  "type": "array",
                   "title": "Response List Exporters Api Exporters Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -80,15 +164,33 @@
         "summary": "Import Agent",
         "description": "Import an agent from config.",
         "operationId": "import_agent_api_agents_import_post",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ImportRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -135,6 +237,22 @@
               ],
               "title": "Source"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "requestBody": {
@@ -176,15 +294,33 @@
         "summary": "Export Agent",
         "description": "Export an agent graph to a format.",
         "operationId": "export_agent_api_agents_export_post",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ExportRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -192,10 +328,10 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "object",
                   "additionalProperties": {
                     "type": "string"
                   },
-                  "type": "object",
                   "title": "Response Export Agent Api Agents Export Post"
                 }
               }
@@ -219,15 +355,33 @@
         "summary": "Run Test",
         "description": "Run a single test case.",
         "operationId": "run_test_api_runs_single_post",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RunTestRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -258,15 +412,33 @@
         "summary": "Run Tests",
         "description": "Run multiple test cases.",
         "operationId": "run_tests_api_runs_post",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RunTestsRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -297,15 +469,33 @@
         "summary": "Evaluate Transcript",
         "description": "Evaluate a transcript against metrics.",
         "operationId": "evaluate_transcript_api_evaluate_post",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/EvaluateRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -313,10 +503,10 @@
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/MetricResult"
                   },
-                  "type": "array",
                   "title": "Response Evaluate Transcript Api Evaluate Post"
                 }
               }
@@ -340,6 +530,24 @@
         "summary": "Get Settings",
         "description": "Get current settings from .voicetest.toml.",
         "operationId": "get_settings_api_settings_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -350,6 +558,16 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
           }
         }
       },
@@ -357,15 +575,33 @@
         "summary": "Update Settings",
         "description": "Update settings in .voicetest.toml.",
         "operationId": "update_settings_api_settings_put",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Settings"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -396,6 +632,24 @@
         "summary": "Get Default Settings",
         "description": "Get default settings (not from file).",
         "operationId": "get_default_settings_api_settings_defaults_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -403,6 +657,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Settings"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -415,18 +679,46 @@
         "summary": "List Agents",
         "description": "List all agents.",
         "operationId": "list_agents_api_agents_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "additionalProperties": true,
-                    "type": "object"
-                  },
                   "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
                   "title": "Response List Agents Api Agents Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -437,15 +729,33 @@
         "summary": "Create Agent",
         "description": "Create an agent from config dict or file path.",
         "operationId": "create_agent_api_agents_post",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "requestBody": {
+          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateAgentRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -453,8 +763,8 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Create Agent Api Agents Post"
                 }
               }
@@ -487,6 +797,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -516,7 +842,7 @@
       },
       "put": {
         "summary": "Update Agent",
-        "description": "Update an agent.",
+        "description": "Update an agent. Graph and model changes become a new agent version.",
         "operationId": "update_agent_api_agents__agent_id__put",
         "parameters": [
           {
@@ -526,6 +852,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -576,6 +918,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -635,6 +993,22 @@
               ],
               "title": "If-None-Match"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -672,6 +1046,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -715,6 +1105,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -754,6 +1160,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -818,6 +1240,22 @@
               "type": "string",
               "title": "Name"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "requestBody": {
@@ -877,6 +1315,22 @@
               "type": "string",
               "title": "Name"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -918,6 +1372,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -961,6 +1431,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "requestBody": {
@@ -1000,7 +1486,7 @@
     "/api/agents/{agent_id}/import-call": {
       "post": {
         "summary": "Import Call",
-        "description": "Import call transcripts as a new Run with imported Results.\n\nThe uploaded file's content is parsed by a platform-specific adapter\n(currently Retell only). Each conversation in the file becomes one Result\ninside the created Run, with status=\"imported\" and no test_case_id linkage.",
+        "description": "Import call transcripts as a new Run with imported Results.\n\nThe uploaded file's content is parsed by a platform-specific adapter\n(currently Retell only). Each conversation in the file becomes one Result\ninside the created Run, with no test_case_id linkage. An optional `metrics`\nfile holds externally judged metric results keyed by call ID; calls with\nmetrics are pass or fail, the rest stay imported.",
         "operationId": "import_call_api_agents__agent_id__import_call_post",
         "parameters": [
           {
@@ -1020,6 +1506,22 @@
               "type": "string",
               "default": "retell",
               "title": "Format"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1042,6 +1544,74 @@
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Import Call Api Agents  Agent Id  Import Call Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/results/{result_id}/metrics": {
+      "post": {
+        "summary": "Set Result Metrics",
+        "description": "Store externally judged metric results on a result, replacing its metrics.\n\nEach metric needs `metric` and `passed` (or `score` and `threshold`); `criterion`\ndefaults to the metric text. The result becomes pass or fail.",
+        "operationId": "set_result_metrics_api_results__result_id__metrics_post",
+        "parameters": [
+          {
+            "name": "result_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Result Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetMetricsRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Set Result Metrics Api Results  Result Id  Metrics Post"
                 }
               }
             }
@@ -1096,6 +1666,22 @@
               ],
               "title": "Source"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "requestBody": {
@@ -1137,7 +1723,7 @@
     "/api/agents/{agent_id}/prompts": {
       "put": {
         "summary": "Update Prompt",
-        "description": "Update a general or node-specific prompt.\n\nWhen node_id is None, updates source_metadata.general_prompt.\nWhen node_id is set, updates that node's state_prompt.\nFor linked-file agents, writes back to the source file on disk.",
+        "description": "Replace the text an anchor points at: the general prompt, a node prompt, an edge\ncondition, a global entry or go-back condition, or a snippet.\n\nRequests without an anchor use the deprecated flat fields and get a Deprecation\nheader. For linked-file agents, writes back to the source file on disk.",
         "operationId": "update_prompt_api_agents__agent_id__prompts_put",
         "parameters": [
           {
@@ -1147,6 +1733,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1207,6 +1809,22 @@
               "type": "string",
               "title": "Node Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "requestBody": {
@@ -1264,6 +1882,22 @@
               "type": "string",
               "title": "Node Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -1304,6 +1938,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "requestBody": {
@@ -1340,6 +1990,406 @@
         }
       }
     },
+    "/api/agents/{agent_id}/versions": {
+      "get": {
+        "summary": "List Agent Versions",
+        "description": "List an agent's versions, newest first, without their graphs.",
+        "operationId": "list_agent_versions_api_agents__agent_id__versions_get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response List Agent Versions Api Agents  Agent Id  Versions Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent-versions/{version_id}": {
+      "get": {
+        "summary": "Get Agent Version",
+        "description": "Get one agent version with its graph.",
+        "operationId": "get_agent_version_api_agent_versions__version_id__get",
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Version Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Agent Version Api Agent Versions  Version Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/plot": {
+      "get": {
+        "summary": "Get Agent Plot",
+        "description": "Mermaid plot of an agent version (current by default), its drawn elements mapped to IDs.",
+        "operationId": "get_agent_plot_api_agents__agent_id__plot_get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentPlot"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/coverage": {
+      "get": {
+        "summary": "Get Agent Coverage",
+        "description": "Node and edge visits across an agent version's runs, with open-finding counts.",
+        "operationId": "get_agent_coverage_api_agents__agent_id__coverage_get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentCoverage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/versions/{from_version_id}/diff/{to_version_id}": {
+      "get": {
+        "summary": "Diff Agent Versions",
+        "description": "List the prompt, condition, snippet, node and edge changes between two versions.",
+        "operationId": "diff_agent_versions_api_agents__agent_id__versions__from_version_id__diff__to_version_id__get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "from_version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "From Version Id"
+            }
+          },
+          {
+            "name": "to_version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "To Version Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Diff Agent Versions Api Agents  Agent Id  Versions  From Version Id  Diff  To Version Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent-versions/{version_id}/revert": {
+      "post": {
+        "summary": "Revert Agent Version",
+        "description": "Make an earlier version's content current again, as a new version.",
+        "operationId": "revert_agent_version_api_agent_versions__version_id__revert_post",
+        "parameters": [
+          {
+            "name": "version_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Version Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Revert Agent Version Api Agent Versions  Version Id  Revert Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/agents/{agent_id}/metrics-config": {
       "get": {
         "summary": "Get Metrics Config",
@@ -1353,6 +2403,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1393,6 +2459,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1446,6 +2528,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -1487,6 +2585,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1540,6 +2654,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -1582,6 +2712,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1634,6 +2780,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1694,6 +2856,22 @@
               "type": "string",
               "title": "Path"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -1735,6 +2913,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1791,6 +2985,22 @@
               "type": "string",
               "title": "Test Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "requestBody": {
@@ -1841,6 +3051,22 @@
               "type": "string",
               "title": "Test Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -1874,6 +3100,24 @@
         "summary": "Load Demo",
         "description": "Load demo agent and tests into the database.\n\nIf the demo agent already exists, returns its info without creating duplicates.",
         "operationId": "load_demo_api_demo_post",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1881,6 +3125,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LoadDemoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1893,18 +3147,46 @@
         "summary": "List Gallery",
         "description": "List available test gallery fixtures.",
         "operationId": "list_gallery_api_gallery_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "items": {
-                    "additionalProperties": true,
-                    "type": "object"
-                  },
                   "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
                   "title": "Response List Gallery Api Gallery Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -1915,7 +3197,7 @@
     "/api/agents/{agent_id}/runs": {
       "get": {
         "summary": "List Runs For Agent",
-        "description": "List an agent's runs, newest first, one page at a time.",
+        "description": "List an agent's runs, newest first, one page at a time; fix-loop runs only on request.",
         "operationId": "list_runs_for_agent_api_agents__agent_id__runs_get",
         "parameters": [
           {
@@ -1948,6 +3230,32 @@
               "minimum": 0,
               "default": 0,
               "title": "Offset"
+            }
+          },
+          {
+            "name": "include_fix_runs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Fix Runs"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -1992,6 +3300,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "requestBody": {
@@ -2033,7 +3357,7 @@
     "/api/agents/{agent_id}/runs/count": {
       "get": {
         "summary": "Count Runs For Agent",
-        "description": "Count all of an agent's runs.",
+        "description": "Count an agent's runs; fix-loop runs only on request.",
         "operationId": "count_runs_for_agent_api_agents__agent_id__runs_count_get",
         "parameters": [
           {
@@ -2043,6 +3367,32 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "include_fix_runs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Include Fix Runs"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2086,6 +3436,22 @@
               "type": "string",
               "title": "Run Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -2126,6 +3492,22 @@
               "type": "string",
               "title": "Run Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -2157,7 +3539,7 @@
     "/api/runs/{source_run_id}/replay": {
       "post": {
         "summary": "Replay Run",
-        "description": "Replay a source Run against the agent's current graph.\n\nLoads the source Run, drives a fresh conversation per source Result using\nthe source's recorded user turns as a script, and persists the live\nconversations as a new Run.",
+        "description": "Replay a source Run against the agent's current version, in the background.\n\nEach source Result's recorded user turns are sent to the agent with its dynamic\nvariables (simulated test results are rerun from their test case), and each\nreplay is judged with the source's re-judgeable metrics. Returns the new run's\nID at once; progress arrives over the run WebSocket like a test run.",
         "operationId": "replay_run_api_runs__source_run_id__replay_post",
         "parameters": [
           {
@@ -2167,6 +3549,22 @@
             "schema": {
               "type": "string",
               "title": "Source Run Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2227,6 +3625,22 @@
               "type": "string",
               "title": "Result Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -2255,10 +3669,76 @@
         }
       }
     },
+    "/api/agents/{agent_id}/diagnose": {
+      "post": {
+        "summary": "Diagnose Agent Call",
+        "description": "Diagnose a stored result, or an inline transcript with judged metrics, as a finding.\n\nAn inline transcript is stored first as an imported result in a new import run.\nOnly failed metrics are diagnosed; a request with none is rejected.",
+        "operationId": "diagnose_agent_call_api_agents__agent_id__diagnose_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiagnoseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiagnoseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/results/{result_id}/diagnose": {
       "post": {
         "summary": "Diagnose Result",
-        "description": "Diagnose why a test result failed and suggest a fix.\n\nAnalyzes the graph structure, transcript, and failed metrics to identify\nthe root cause and propose concrete prompt/transition changes.\n\nOptional body: {\"model\": \"provider/model-name\"} to override the judge model.",
+        "description": "Diagnose why a result failed, store the finding and suggest a fix.\n\nOptional body: {\"model\": \"provider/model-name\"} to override the judge model.",
         "operationId": "diagnose_result_api_results__result_id__diagnose_post",
         "parameters": [
           {
@@ -2269,6 +3749,22 @@
               "type": "string",
               "title": "Result Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -2277,9 +3773,1267 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Diagnose Result Api Results  Result Id  Diagnose Post"
+                  "$ref": "#/components/schemas/DiagnoseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/findings": {
+      "get": {
+        "summary": "List Findings",
+        "description": "List an agent's findings, newest first, with anchors resolved against its current version.",
+        "operationId": "list_findings_api_agents__agent_id__findings_get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FindingStatus"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "node_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Node Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "source_kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source Kind"
+            }
+          },
+          {
+            "name": "anchor_kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AnchorKind"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Anchor Kind"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FindingRecord"
+                  },
+                  "title": "Response List Findings Api Agents  Agent Id  Findings Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Set Findings Status",
+        "description": "Set the status of several of an agent's findings.\n\nClosing findings proposes guidelines in the background; reopening withdraws the\nevidence they gave guidelines.",
+        "operationId": "set_findings_status_api_agents__agent_id__findings_patch",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetFindingsStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FindingRecord"
+                  },
+                  "title": "Response Set Findings Status Api Agents  Agent Id  Findings Patch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/findings/{finding_id}": {
+      "get": {
+        "summary": "Get Finding",
+        "description": "Get a finding, its anchors resolved against version_id or the agent's current version.",
+        "operationId": "get_finding_api_findings__finding_id__get",
+        "parameters": [
+          {
+            "name": "finding_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Finding Id"
+            }
+          },
+          {
+            "name": "version_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FindingRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Set Finding Status",
+        "description": "Set a finding's status: open (reopen), false_positive or wont_fix.\n\nClosing it proposes guidelines in the background.",
+        "operationId": "set_finding_status_api_findings__finding_id__patch",
+        "parameters": [
+          {
+            "name": "finding_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Finding Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetFindingStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FindingRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/findings/{finding_id}/split": {
+      "post": {
+        "summary": "Split Finding",
+        "description": "Move some of a finding's evidence rows to a new open finding with the same anchors.",
+        "operationId": "split_finding_api_findings__finding_id__split_post",
+        "parameters": [
+          {
+            "name": "finding_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Finding Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SplitFindingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FindingSplit"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{run_id}/diagnose": {
+      "post": {
+        "summary": "Diagnose Run",
+        "description": "Diagnose every failing result of a run, up to max_calls, into findings.\n\nFailures at the same place with the same root cause are merged into one finding,\nincluding the agent's existing open findings there. No fix is suggested; one is\nsuggested when a fix loop starts for a finding.",
+        "operationId": "diagnose_run_api_runs__run_id__diagnose_post",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RunDiagnoseRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Request"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunDiagnosis"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/fix-loops": {
+      "post": {
+        "summary": "Start Fix Loop",
+        "description": "Start a fix loop in the background and return it queued.\n\nWith dry_run, nothing runs: returns the evaluation set's size and an estimate of\nLLM calls. Progress arrives as `fix_loop_updated` events on the agent runs feed.",
+        "operationId": "start_fix_loop_api_agents__agent_id__fix_loops_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FixLoopRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/FixLoopRecord"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FixLoopEstimate"
+                    }
+                  ],
+                  "title": "Response Start Fix Loop Api Agents  Agent Id  Fix Loops Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "List Fix Loops",
+        "description": "List an agent's fix loops, newest first, without attempts; filter by status.",
+        "operationId": "list_fix_loops_api_agents__agent_id__fix_loops_get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FixLoopStatus"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FixLoopRecord"
+                  },
+                  "title": "Response List Fix Loops Api Agents  Agent Id  Fix Loops Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fix-loops/{loop_id}": {
+      "get": {
+        "summary": "Get Fix Loop",
+        "description": "Get a fix loop with its finding, baseline run, evaluation set and attempts.",
+        "operationId": "get_fix_loop_api_fix_loops__loop_id__get",
+        "parameters": [
+          {
+            "name": "loop_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Loop Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixLoopRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Cancel Fix Loop",
+        "description": "Cancel a queued or running fix loop; it stops before its next replay.",
+        "operationId": "cancel_fix_loop_api_fix_loops__loop_id__delete",
+        "parameters": [
+          {
+            "name": "loop_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Loop Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixLoopRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/fix-attempts/{attempt_id}/save": {
+      "post": {
+        "summary": "Save Fix Attempt",
+        "description": "Save an attempt's changes as the agent's new current version.\n\nIf the agent changed since the attempt's base version, the changes are re-applied\nand the attempt is marked as needing a recheck; 409 lists the changes that no\nlonger apply.",
+        "operationId": "save_fix_attempt_api_fix_attempts__attempt_id__save_post",
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Attempt Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedAttempt"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/guidelines": {
+      "get": {
+        "summary": "List Guidelines",
+        "description": "List an agent's guidelines with their evidence and outcome stats; filter by status.",
+        "operationId": "list_guidelines_api_agents__agent_id__guidelines_get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GuidelineStatus"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GuidelineRecord"
+                  },
+                  "title": "Response List Guidelines Api Agents  Agent Id  Guidelines Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Propose Guidelines",
+        "description": "Propose guidelines from one of the agent's closed findings.\n\nClosing a finding already does this; open findings propose nothing. Proposals\nstay `proposed` until accepted.",
+        "operationId": "propose_guidelines_api_agents__agent_id__guidelines_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProposeGuidelinesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GuidelineRecord"
+                  },
+                  "title": "Response Propose Guidelines Api Agents  Agent Id  Guidelines Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Decide Guidelines",
+        "description": "Accept or reject proposed guidelines, or retire proposed or active ones.",
+        "operationId": "decide_guidelines_api_agents__agent_id__guidelines_patch",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GuidelineDecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GuidelineRecord"
+                  },
+                  "title": "Response Decide Guidelines Api Agents  Agent Id  Guidelines Patch"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/guidelines/{guideline_id}": {
+      "patch": {
+        "summary": "Edit Guideline",
+        "description": "Change a proposed or active guideline's cue, action or metric wording.",
+        "operationId": "edit_guideline_api_guidelines__guideline_id__patch",
+        "parameters": [
+          {
+            "name": "guideline_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Guideline Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditGuidelineRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuidelineRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/skill": {
+      "get": {
+        "summary": "Get Skill",
+        "description": "Get the agent's improvement skill: its current revision and rendered files.",
+        "operationId": "get_skill_api_agents__agent_id__skill_get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/skill/export": {
+      "get": {
+        "summary": "Export Skill",
+        "description": "Download the agent's improvement skill as a zip in Agent Skills format.",
+        "operationId": "export_skill_api_agents__agent_id__skill_export_get",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agents/{agent_id}/skill/notes": {
+      "put": {
+        "summary": "Set Skill Notes",
+        "description": "Replace the improvement skill's notes; a change makes a new skill revision.",
+        "operationId": "set_skill_notes_api_agents__agent_id__skill_notes_put",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillNotesRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillRecord"
                 }
               }
             }
@@ -2300,7 +5054,7 @@
     "/api/results/{result_id}/apply-fix": {
       "post": {
         "summary": "Apply Fix",
-        "description": "Apply proposed changes to a copy of the graph and rerun the test.\n\nNon-destructive: does not persist changes.",
+        "description": "Apply proposed changes to a copy of the graph and rerun the test.\n\nNon-destructive: does not persist changes. Deprecated, like the flat location\nfields it still accepts on changes.",
         "operationId": "apply_fix_api_results__result_id__apply_fix_post",
         "parameters": [
           {
@@ -2310,6 +5064,22 @@
             "schema": {
               "type": "string",
               "title": "Result Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2354,7 +5124,7 @@
     "/api/results/{result_id}/revise-fix": {
       "post": {
         "summary": "Revise Fix Endpoint",
-        "description": "Revise a previous fix attempt based on new metric results.\n\nGiven the original diagnosis and previous changes, produce a revised fix.\n\nOptional body field: \"model\" to override the judge model.",
+        "description": "Revise a fix given the previous attempts, each applied to the agent's current graph.\n\nBody: \"diagnosis\", and either \"attempts\" (apply-fix responses, in order) or the\nlast attempt's \"previous_changes\" and \"new_metric_results\".\nOptional body field: \"model\" to override the judge model. Deprecated.",
         "operationId": "revise_fix_endpoint_api_results__result_id__revise_fix_post",
         "parameters": [
           {
@@ -2364,6 +5134,22 @@
             "schema": {
               "type": "string",
               "title": "Result Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2408,7 +5194,7 @@
     "/api/agents/{agent_id}/save-fix": {
       "post": {
         "summary": "Save Fix",
-        "description": "Persist proposed changes to the agent graph.\n\nApplies changes and saves the modified graph.",
+        "description": "Persist proposed changes to the agent graph.\n\nApplies changes and saves the modified graph. Deprecated.",
         "operationId": "save_fix_api_agents__agent_id__save_fix_post",
         "parameters": [
           {
@@ -2418,6 +5204,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2473,6 +5275,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -2506,6 +5324,24 @@
         "summary": "Get Livekit Status",
         "description": "Check if LiveKit server is reachable.",
         "operationId": "get_livekit_status_api_livekit_status_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -2513,6 +5349,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LiveKitStatusResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -2533,6 +5379,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2591,6 +5453,22 @@
               "type": "string",
               "title": "Call Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -2630,6 +5508,22 @@
             "schema": {
               "type": "string",
               "title": "Call Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2672,6 +5566,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2730,6 +5640,22 @@
               "type": "string",
               "title": "Chat Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -2763,17 +5689,45 @@
         "summary": "List Platforms",
         "description": "List all available platforms and their configuration status.",
         "operationId": "list_platforms_api_platforms_get",
+        "parameters": [
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
+                  "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/PlatformInfo"
                   },
-                  "type": "array",
                   "title": "Response List Platforms Api Platforms Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -2794,6 +5748,22 @@
             "schema": {
               "type": "string",
               "title": "Platform"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2834,6 +5804,22 @@
             "schema": {
               "type": "string",
               "title": "Platform"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2884,6 +5870,22 @@
             "schema": {
               "type": "string",
               "title": "Platform"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -2938,6 +5940,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -2977,6 +5995,22 @@
             "schema": {
               "type": "string",
               "title": "Platform"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -3028,6 +6062,22 @@
               "type": "string",
               "title": "Agent Id"
             }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
+            }
           }
         ],
         "responses": {
@@ -3067,6 +6117,22 @@
             "schema": {
               "type": "string",
               "title": "Agent Id"
+            }
+          },
+          {
+            "name": "x-voicetest-client",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Voicetest-Client"
             }
           }
         ],
@@ -3145,6 +6211,59 @@
   },
   "components": {
     "schemas": {
+      "AgentCoverage": {
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Id"
+          },
+          "runs": {
+            "type": "integer",
+            "title": "Runs",
+            "default": 0
+          },
+          "results": {
+            "type": "integer",
+            "title": "Results",
+            "default": 0
+          },
+          "nodes": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ElementCoverage"
+            },
+            "type": "object",
+            "title": "Nodes"
+          },
+          "edges": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/ElementCoverage"
+            },
+            "type": "object",
+            "title": "Edges"
+          },
+          "unplaced_findings": {
+            "type": "integer",
+            "title": "Unplaced Findings",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "agent_id"
+        ],
+        "title": "AgentCoverage"
+      },
       "AgentGraph": {
         "properties": {
           "nodes": {
@@ -3256,6 +6375,228 @@
         "title": "AgentNode",
         "description": "Single node (state) in the agent workflow graph."
       },
+      "AgentPlot": {
+        "properties": {
+          "mermaid": {
+            "type": "string",
+            "title": "Mermaid"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/PlotNode"
+            },
+            "type": "array",
+            "title": "Nodes"
+          },
+          "edges": {
+            "items": {
+              "$ref": "#/components/schemas/PlotEdge"
+            },
+            "type": "array",
+            "title": "Edges"
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Id"
+          },
+          "version_number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mermaid",
+          "agent_id"
+        ],
+        "title": "AgentPlot"
+      },
+      "Anchor": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/AnchorKind"
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Id"
+          },
+          "edge_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edge Id"
+          },
+          "target_node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Node Id"
+          },
+          "go_back_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Go Back Id"
+          },
+          "snippet_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snippet Name"
+          },
+          "variable_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variable Name"
+          },
+          "variable_origin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "static",
+                  "generated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variable Origin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind"
+        ],
+        "title": "Anchor"
+      },
+      "AnchorKind": {
+        "type": "string",
+        "enum": [
+          "general_prompt",
+          "node_prompt",
+          "edge_condition",
+          "global_entry",
+          "go_back",
+          "snippet",
+          "missing_edge",
+          "dynamic_variable"
+        ],
+        "title": "AnchorKind"
+      },
+      "AnchorResolution": {
+        "properties": {
+          "version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "stale"
+            ],
+            "title": "Status"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "editable": {
+            "type": "boolean",
+            "title": "Editable",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "AnchorResolution"
+      },
+      "AppliedChange": {
+        "properties": {
+          "change": {
+            "$ref": "#/components/schemas/PromptChange"
+          },
+          "normalised": {
+            "type": "boolean",
+            "title": "Normalised",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "change"
+        ],
+        "title": "AppliedChange"
+      },
       "ApplySnippetsRequest": {
         "properties": {
           "snippets": {
@@ -3275,6 +6616,16 @@
         ],
         "title": "ApplySnippetsRequest",
         "description": "Request to apply snippets: add them to graph and replace occurrences in prompts."
+      },
+      "AttemptVerdict": {
+        "type": "string",
+        "enum": [
+          "regressed",
+          "fixed",
+          "improved",
+          "no_change"
+        ],
+        "title": "AttemptVerdict"
       },
       "AudioSettings": {
         "properties": {
@@ -3310,6 +6661,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File"
           }
@@ -3324,6 +6676,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File"
           }
@@ -3338,8 +6691,22 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
           }
         },
         "type": "object",
@@ -3384,6 +6751,90 @@
         "type": "object",
         "title": "CacheSettings",
         "description": "DSPy cache backend configuration."
+      },
+      "CallOutcome": {
+        "properties": {
+          "source_result_id": {
+            "type": "string",
+            "title": "Source Result Id"
+          },
+          "target": {
+            "type": "boolean",
+            "title": "Target",
+            "default": false
+          },
+          "baseline_result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Result Id"
+          },
+          "patched_result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patched Result Id"
+          },
+          "patched_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Patched Status"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "retried": {
+            "type": "boolean",
+            "title": "Retried",
+            "default": false
+          },
+          "divergence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Divergence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricOutcome"
+            },
+            "type": "array",
+            "title": "Metrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_result_id"
+        ],
+        "title": "CallOutcome"
       },
       "CallStatusResponse": {
         "properties": {
@@ -3591,6 +7042,324 @@
         "title": "CreateTestCaseRequest",
         "description": "Request to create a test case."
       },
+      "DiagnoseRequest": {
+        "properties": {
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Id"
+          },
+          "transcript": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/Message"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Transcript"
+          },
+          "metric_results": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/MetricResult"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Results"
+          },
+          "nodes_visited": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nodes Visited"
+          },
+          "scenario": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scenario"
+          },
+          "dynamic_variables": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dynamic Variables"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          }
+        },
+        "type": "object",
+        "title": "DiagnoseRequest"
+      },
+      "DiagnoseResponse": {
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "title": "Finding Id"
+          },
+          "finding": {
+            "$ref": "#/components/schemas/FindingRecord"
+          },
+          "diagnosis": {
+            "$ref": "#/components/schemas/Diagnosis"
+          },
+          "fix": {
+            "$ref": "#/components/schemas/FixSuggestion"
+          },
+          "result_id": {
+            "type": "string",
+            "title": "Result Id"
+          },
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/UsageReport"
+          }
+        },
+        "type": "object",
+        "required": [
+          "finding_id",
+          "finding",
+          "diagnosis",
+          "fix",
+          "result_id",
+          "run_id",
+          "usage"
+        ],
+        "title": "DiagnoseResponse"
+      },
+      "Diagnosis": {
+        "properties": {
+          "fault_locations": {
+            "items": {
+              "$ref": "#/components/schemas/FaultLocation"
+            },
+            "type": "array",
+            "title": "Fault Locations"
+          },
+          "root_cause": {
+            "type": "string",
+            "title": "Root Cause"
+          },
+          "transcript_evidence": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceQuote"
+            },
+            "type": "array",
+            "title": "Transcript Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fault_locations",
+          "root_cause"
+        ],
+        "title": "Diagnosis",
+        "description": "Root cause analysis of a test failure."
+      },
+      "DiagnosisSettings": {
+        "properties": {
+          "score_tolerance": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score Tolerance",
+            "description": "Largest score change between replays still counted as unchanged",
+            "default": 0.1
+          },
+          "max_calls": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Max Calls",
+            "description": "Most recorded calls a fix check or run diagnosis uses",
+            "default": 50
+          },
+          "write_skill_to_disk": {
+            "type": "boolean",
+            "title": "Write Skill To Disk",
+            "description": "Also write each agent's improvement skill to disk",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "DiagnosisSettings"
+      },
+      "Divergence": {
+        "properties": {
+          "node_path": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DivergencePoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DivergencePoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tool_call": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DivergencePoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "Divergence"
+      },
+      "DivergencePoint": {
+        "properties": {
+          "turn": {
+            "type": "integer",
+            "title": "Turn"
+          },
+          "message_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Index"
+          }
+        },
+        "type": "object",
+        "required": [
+          "turn"
+        ],
+        "title": "DivergencePoint"
+      },
+      "EditGuidelineRequest": {
+        "properties": {
+          "cue": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cue"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "metric_wording": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Wording"
+          }
+        },
+        "type": "object",
+        "title": "EditGuidelineRequest"
+      },
+      "ElementCoverage": {
+        "properties": {
+          "results": {
+            "type": "integer",
+            "title": "Results",
+            "default": 0
+          },
+          "tests": {
+            "type": "integer",
+            "title": "Tests",
+            "default": 0
+          },
+          "calls": {
+            "type": "integer",
+            "title": "Calls",
+            "default": 0
+          },
+          "open_findings": {
+            "type": "integer",
+            "title": "Open Findings",
+            "default": 0
+          },
+          "stale_findings": {
+            "type": "integer",
+            "title": "Stale Findings",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "ElementCoverage"
+      },
       "EquationClause": {
         "properties": {
           "left": {
@@ -3659,6 +7428,71 @@
         ],
         "title": "EvaluateRequest",
         "description": "Request to evaluate a transcript or a structured event timeline."
+      },
+      "EvaluationSet": {
+        "properties": {
+          "target_result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Target Result Ids"
+          },
+          "included_result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Included Result Ids"
+          },
+          "sampled_out_result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sampled Out Result Ids"
+          },
+          "unjudgeable_result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unjudgeable Result Ids"
+          },
+          "baseline_error_result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Baseline Error Result Ids"
+          }
+        },
+        "type": "object",
+        "title": "EvaluationSet"
+      },
+      "EvidenceQuote": {
+        "properties": {
+          "turn_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Turn Index"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote"
+          }
+        },
+        "type": "object",
+        "required": [
+          "quote"
+        ],
+        "title": "EvidenceQuote"
       },
       "ExportFormatInfo": {
         "properties": {
@@ -3799,6 +7633,988 @@
         "title": "ExportToPlatformResponse",
         "description": "Response from exporting an agent to a platform."
       },
+      "FaultLocation": {
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/Anchor"
+          },
+          "relevant_text": {
+            "type": "string",
+            "title": "Relevant Text"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "anchor",
+          "relevant_text",
+          "explanation"
+        ],
+        "title": "FaultLocation"
+      },
+      "FindingAnchorRecord": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/AnchorKind"
+          },
+          "node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Node Id"
+          },
+          "edge_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edge Id"
+          },
+          "target_node_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target Node Id"
+          },
+          "go_back_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Go Back Id"
+          },
+          "snippet_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snippet Name"
+          },
+          "variable_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variable Name"
+          },
+          "variable_origin": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "static",
+                  "generated"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Variable Origin"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "agent_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Version Id"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnchorResolution"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "title": "FindingAnchorRecord"
+      },
+      "FindingEvidenceRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "source_kind": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Kind"
+          },
+          "test_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Test Name"
+          },
+          "metric_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Key"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/EvidenceQuote"
+            },
+            "type": "array",
+            "title": "Quotes"
+          },
+          "withdrawn_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Withdrawn At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "FindingEvidenceRecord"
+      },
+      "FindingMerge": {
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "title": "Finding Id"
+          },
+          "created": {
+            "type": "boolean",
+            "title": "Created"
+          },
+          "result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Result Ids"
+          },
+          "root_cause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Root Cause"
+          }
+        },
+        "type": "object",
+        "required": [
+          "finding_id",
+          "created",
+          "result_ids"
+        ],
+        "title": "FindingMerge"
+      },
+      "FindingRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "agent_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Version Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/FindingStatus"
+          },
+          "root_cause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Root Cause"
+          },
+          "judge_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Judge Model"
+          },
+          "skill_revision_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skill Revision Id"
+          },
+          "fixed_by_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fixed By Version Id"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "anchors": {
+            "items": {
+              "$ref": "#/components/schemas/FindingAnchorRecord"
+            },
+            "type": "array",
+            "title": "Anchors"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/FindingEvidenceRecord"
+            },
+            "type": "array",
+            "title": "Evidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "agent_id",
+          "status"
+        ],
+        "title": "FindingRecord"
+      },
+      "FindingSplit": {
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/FindingRecord"
+          },
+          "finding": {
+            "$ref": "#/components/schemas/FindingRecord"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "finding"
+        ],
+        "title": "FindingSplit"
+      },
+      "FindingStatus": {
+        "type": "string",
+        "enum": [
+          "open",
+          "fix_proposed",
+          "fixed",
+          "not_reproduced",
+          "false_positive",
+          "wont_fix"
+        ],
+        "title": "FindingStatus"
+      },
+      "FixAttemptRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "fix_loop_id": {
+            "type": "string",
+            "title": "Fix Loop Id"
+          },
+          "finding_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finding Id"
+          },
+          "iteration": {
+            "type": "integer",
+            "title": "Iteration"
+          },
+          "base_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Version Id"
+          },
+          "candidate_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Candidate Version Id"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "changes_proposed": {
+            "items": {
+              "$ref": "#/components/schemas/PromptChange"
+            },
+            "type": "array",
+            "title": "Changes Proposed"
+          },
+          "changes_applied": {
+            "items": {
+              "$ref": "#/components/schemas/AppliedChange"
+            },
+            "type": "array",
+            "title": "Changes Applied"
+          },
+          "changes_skipped": {
+            "items": {
+              "$ref": "#/components/schemas/SkippedChange"
+            },
+            "type": "array",
+            "title": "Changes Skipped"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "outcomes": {
+            "items": {
+              "$ref": "#/components/schemas/CallOutcome"
+            },
+            "type": "array",
+            "title": "Outcomes"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AttemptVerdict"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tolerance": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tolerance"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UsageReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skill_revision_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skill Revision Id"
+          },
+          "saved_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Saved Version Id"
+          },
+          "needs_recheck": {
+            "type": "boolean",
+            "title": "Needs Recheck",
+            "default": false
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "fix_loop_id",
+          "iteration"
+        ],
+        "title": "FixAttemptRecord"
+      },
+      "FixLoopEstimate": {
+        "properties": {
+          "dry_run": {
+            "type": "boolean",
+            "title": "Dry Run",
+            "default": true
+          },
+          "evaluation_set": {
+            "$ref": "#/components/schemas/EvaluationSet"
+          },
+          "calls": {
+            "type": "integer",
+            "title": "Calls"
+          },
+          "estimated_llm_calls": {
+            "type": "integer",
+            "title": "Estimated Llm Calls"
+          },
+          "cache_enabled": {
+            "type": "boolean",
+            "title": "Cache Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evaluation_set",
+          "calls",
+          "estimated_llm_calls",
+          "cache_enabled"
+        ],
+        "title": "FixLoopEstimate"
+      },
+      "FixLoopParams": {
+        "properties": {
+          "max_iterations": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Max Iterations",
+            "default": 3
+          },
+          "score_tolerance": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score Tolerance",
+            "default": 0.1
+          },
+          "max_calls": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Max Calls",
+            "default": 50
+          },
+          "include_other_calls": {
+            "type": "boolean",
+            "title": "Include Other Calls",
+            "default": true
+          },
+          "result_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Ids"
+          },
+          "save_on_fixed": {
+            "type": "boolean",
+            "title": "Save On Fixed",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "FixLoopParams"
+      },
+      "FixLoopRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "finding_id": {
+            "type": "string",
+            "title": "Finding Id"
+          },
+          "status": {
+            "$ref": "#/components/schemas/FixLoopStatus"
+          },
+          "params": {
+            "$ref": "#/components/schemas/FixLoopParams"
+          },
+          "base_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Version Id"
+          },
+          "baseline_run_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Run Id"
+          },
+          "metrics_snapshot": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics Snapshot"
+          },
+          "cache_enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cache Enabled"
+          },
+          "evaluation_set": {
+            "$ref": "#/components/schemas/EvaluationSet"
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LoopVerdict"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stop_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StopReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UsageReport"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "heartbeat_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heartbeat At"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "completed_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completed At"
+          },
+          "attempts": {
+            "items": {
+              "$ref": "#/components/schemas/FixAttemptRecord"
+            },
+            "type": "array",
+            "title": "Attempts"
+          },
+          "finding": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finding"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "agent_id",
+          "finding_id",
+          "status",
+          "params"
+        ],
+        "title": "FixLoopRecord"
+      },
+      "FixLoopRequest": {
+        "properties": {
+          "finding_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finding Id"
+          },
+          "diagnose": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DiagnoseRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "max_iterations": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Max Iterations",
+            "default": 3
+          },
+          "score_tolerance": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Score Tolerance"
+          },
+          "max_calls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Calls"
+          },
+          "include_other_calls": {
+            "type": "boolean",
+            "title": "Include Other Calls",
+            "default": true
+          },
+          "result_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Ids"
+          },
+          "save_on_fixed": {
+            "type": "boolean",
+            "title": "Save On Fixed",
+            "default": false
+          },
+          "dry_run": {
+            "type": "boolean",
+            "title": "Dry Run",
+            "default": false
+          },
+          "options": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RunOptions"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          }
+        },
+        "type": "object",
+        "title": "FixLoopRequest"
+      },
+      "FixLoopStatus": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "running",
+          "cancelling",
+          "completed",
+          "cancelled",
+          "error"
+        ],
+        "title": "FixLoopStatus"
+      },
+      "FixSuggestion": {
+        "properties": {
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/PromptChange"
+            },
+            "type": "array",
+            "title": "Changes"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "confidence": {
+            "type": "number",
+            "title": "Confidence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "changes",
+          "summary",
+          "confidence"
+        ],
+        "title": "FixSuggestion",
+        "description": "A set of proposed changes with summary and confidence."
+      },
       "GlobalMetric": {
         "properties": {
           "name": {
@@ -3891,6 +8707,253 @@
         ],
         "title": "GoBackConditionRequest",
         "description": "A go-back condition in a global node setting update."
+      },
+      "GuidelineDecision": {
+        "type": "string",
+        "enum": [
+          "accept",
+          "reject",
+          "retire"
+        ],
+        "title": "GuidelineDecision"
+      },
+      "GuidelineDecisionRequest": {
+        "properties": {
+          "guideline_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Guideline Ids"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/GuidelineDecision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "guideline_ids",
+          "decision"
+        ],
+        "title": "GuidelineDecisionRequest"
+      },
+      "GuidelineEvidenceRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "finding_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finding Id"
+          },
+          "fix_attempt_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fix Attempt Id"
+          },
+          "withdrawn_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Withdrawn At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "GuidelineEvidenceRecord"
+      },
+      "GuidelineKind": {
+        "type": "string",
+        "enum": [
+          "judge_caution",
+          "fix_pattern",
+          "replay_gap",
+          "avoid"
+        ],
+        "title": "GuidelineKind"
+      },
+      "GuidelineRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/GuidelineKind"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/GuidelineScope"
+          },
+          "cue": {
+            "type": "string",
+            "title": "Cue"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "metric_wording": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Wording"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GuidelineStatus"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/GuidelineEvidenceRecord"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "stats": {
+            "$ref": "#/components/schemas/GuidelineStats"
+          },
+          "used_in_findings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Used In Findings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "agent_id",
+          "kind",
+          "scope",
+          "cue",
+          "action",
+          "status"
+        ],
+        "title": "GuidelineRecord"
+      },
+      "GuidelineScope": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "agent",
+              "metric",
+              "anchor"
+            ],
+            "title": "Type"
+          },
+          "metric_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric Key"
+          },
+          "metric": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metric"
+          },
+          "anchor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Anchor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "GuidelineScope"
+      },
+      "GuidelineStats": {
+        "properties": {
+          "used": {
+            "$ref": "#/components/schemas/OutcomeStats"
+          },
+          "shadow": {
+            "$ref": "#/components/schemas/OutcomeStats"
+          }
+        },
+        "type": "object",
+        "title": "GuidelineStats"
+      },
+      "GuidelineStatus": {
+        "type": "string",
+        "enum": [
+          "proposed",
+          "active",
+          "retired"
+        ],
+        "title": "GuidelineStatus"
       },
       "HTTPValidationError": {
         "properties": {
@@ -4110,6 +9173,17 @@
         "title": "LoadDemoResponse",
         "description": "Response from loading demo data."
       },
+      "LoopVerdict": {
+        "type": "string",
+        "enum": [
+          "fixed",
+          "regressed",
+          "improved",
+          "no_change",
+          "not_reproduced"
+        ],
+        "title": "LoopVerdict"
+      },
       "Message": {
         "properties": {
           "role": {
@@ -4151,6 +9225,115 @@
         ],
         "title": "Message",
         "description": "Single message in a conversation transcript."
+      },
+      "MetricOutcome": {
+        "properties": {
+          "source_result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Result Id"
+          },
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "target": {
+            "type": "boolean",
+            "title": "Target",
+            "default": false
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/MetricOutcomeKind"
+          },
+          "baseline_passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Passed"
+          },
+          "baseline_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Score"
+          },
+          "new_passed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Passed"
+          },
+          "new_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "New Score"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold"
+          },
+          "diverged": {
+            "type": "boolean",
+            "title": "Diverged",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "metric",
+          "outcome"
+        ],
+        "title": "MetricOutcome"
+      },
+      "MetricOutcomeKind": {
+        "type": "string",
+        "enum": [
+          "regressed",
+          "improved",
+          "unchanged",
+          "error",
+          "not_rejudgeable"
+        ],
+        "title": "MetricOutcomeKind"
       },
       "MetricResult": {
         "properties": {
@@ -4198,6 +9381,45 @@
               }
             ],
             "title": "Confidence"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "llm",
+                  "global",
+                  "rule",
+                  "external"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "criterion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Criterion"
           }
         },
         "type": "object",
@@ -4206,14 +9428,12 @@
           "passed",
           "reasoning"
         ],
-        "title": "MetricResult",
-        "description": "Evaluation result for a single metric criterion."
+        "title": "MetricResult"
       },
       "ModelOverride": {
         "properties": {
           "role": {
-            "type": "string",
-            "title": "Role"
+            "$ref": "#/components/schemas/ModelRole"
           },
           "requested": {
             "type": "string",
@@ -4237,6 +9457,15 @@
         ],
         "title": "ModelOverride",
         "description": "Record of a model override."
+      },
+      "ModelRole": {
+        "type": "string",
+        "enum": [
+          "agent",
+          "simulator",
+          "judge"
+        ],
+        "title": "ModelRole"
       },
       "ModelSettings": {
         "properties": {
@@ -4318,6 +9547,81 @@
         "title": "NodeType",
         "description": "Type of node in the agent workflow graph."
       },
+      "OutcomeStats": {
+        "properties": {
+          "findings": {
+            "type": "integer",
+            "title": "Findings",
+            "default": 0
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts",
+            "default": 0
+          },
+          "verdicts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Verdicts"
+          },
+          "regressions": {
+            "type": "integer",
+            "title": "Regressions",
+            "default": 0
+          },
+          "mean_iterations_to_fixed": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Iterations To Fixed"
+          }
+        },
+        "type": "object",
+        "title": "OutcomeStats"
+      },
+      "PhaseUsage": {
+        "properties": {
+          "calls": {
+            "type": "integer",
+            "title": "Calls",
+            "default": 0
+          },
+          "cached_calls": {
+            "type": "integer",
+            "title": "Cached Calls",
+            "default": 0
+          },
+          "unknown_calls": {
+            "type": "integer",
+            "title": "Unknown Calls",
+            "default": 0
+          },
+          "prompt_tokens": {
+            "type": "integer",
+            "title": "Prompt Tokens",
+            "default": 0
+          },
+          "completion_tokens": {
+            "type": "integer",
+            "title": "Completion Tokens",
+            "default": 0
+          },
+          "total_tokens": {
+            "type": "integer",
+            "title": "Total Tokens",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "PhaseUsage"
+      },
       "PlatformInfo": {
         "properties": {
           "name": {
@@ -4369,6 +9673,166 @@
         "title": "PlatformStatusResponse",
         "description": "Response from platform status check."
       },
+      "PlotEdge": {
+        "properties": {
+          "mid": {
+            "type": "string",
+            "title": "Mid"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "prompt",
+              "equation",
+              "always",
+              "go_back",
+              "global_entry",
+              "end_call"
+            ],
+            "title": "Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mid",
+          "kind"
+        ],
+        "title": "PlotEdge"
+      },
+      "PlotNode": {
+        "properties": {
+          "mid": {
+            "type": "string",
+            "title": "Mid"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "conversation",
+              "logic",
+              "extract",
+              "function",
+              "end",
+              "transfer",
+              "end_call",
+              "global_entry",
+              "go_back"
+            ],
+            "title": "Type"
+          },
+          "is_global": {
+            "type": "boolean",
+            "title": "Is Global",
+            "default": false
+          },
+          "is_entry": {
+            "type": "boolean",
+            "title": "Is Entry",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "mid",
+          "type"
+        ],
+        "title": "PlotNode"
+      },
+      "PromptChange": {
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/Anchor"
+          },
+          "original_text": {
+            "type": "string",
+            "title": "Original Text"
+          },
+          "proposed_text": {
+            "type": "string",
+            "title": "Proposed Text"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          }
+        },
+        "type": "object",
+        "required": [
+          "anchor",
+          "original_text",
+          "proposed_text",
+          "rationale"
+        ],
+        "title": "PromptChange"
+      },
+      "ProposeGuidelinesRequest": {
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "title": "Finding Id"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          }
+        },
+        "type": "object",
+        "required": [
+          "finding_id"
+        ],
+        "title": "ProposeGuidelinesRequest"
+      },
       "RemoteAgentInfo": {
         "properties": {
           "id": {
@@ -4405,6 +9869,110 @@
         "title": "ReplayRunRequest",
         "description": "Request to replay a run."
       },
+      "RunDiagnoseRequest": {
+        "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model"
+          },
+          "max_calls": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Calls"
+          }
+        },
+        "type": "object",
+        "title": "RunDiagnoseRequest"
+      },
+      "RunDiagnosis": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "diagnosed_result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Diagnosed Result Ids"
+          },
+          "skipped_result_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skipped Result Ids"
+          },
+          "errors": {
+            "items": {
+              "$ref": "#/components/schemas/RunDiagnosisError"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "merges": {
+            "items": {
+              "$ref": "#/components/schemas/FindingMerge"
+            },
+            "type": "array",
+            "title": "Merges"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingRecord"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/UsageReport"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "agent_id",
+          "usage"
+        ],
+        "title": "RunDiagnosis"
+      },
+      "RunDiagnosisError": {
+        "properties": {
+          "result_id": {
+            "type": "string",
+            "title": "Result Id"
+          },
+          "error": {
+            "type": "string",
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "result_id",
+          "error"
+        ],
+        "title": "RunDiagnosisError"
+      },
       "RunOptions": {
         "properties": {
           "max_turns": {
@@ -4440,9 +10008,9 @@
             "title": "Streaming",
             "default": false
           },
-          "test_model_precedence": {
+          "global_model_precedence": {
             "type": "boolean",
-            "title": "Test Model Precedence",
+            "title": "Global Model Precedence",
             "default": false
           },
           "audio_eval": {
@@ -4569,10 +10137,10 @@
             "description": "Stream tokens as they are generated",
             "default": false
           },
-          "test_model_precedence": {
+          "global_model_precedence": {
             "type": "boolean",
-            "title": "Test Model Precedence",
-            "description": "When enabled, test-specific llm_model overrides global settings",
+            "title": "Global Model Precedence",
+            "description": "When enabled, global [models] settings override an agent's default model and a test's llm_model",
             "default": false
           },
           "audio_eval": {
@@ -4682,6 +10250,79 @@
         "title": "RunTestsRequest",
         "description": "Request to run multiple tests."
       },
+      "SavedAttempt": {
+        "properties": {
+          "attempt": {
+            "$ref": "#/components/schemas/FixAttemptRecord"
+          },
+          "version": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Version"
+          },
+          "rebased": {
+            "type": "boolean",
+            "title": "Rebased"
+          }
+        },
+        "type": "object",
+        "required": [
+          "attempt",
+          "version",
+          "rebased"
+        ],
+        "title": "SavedAttempt"
+      },
+      "SetFindingStatusRequest": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/FindingStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "SetFindingStatusRequest"
+      },
+      "SetFindingsStatusRequest": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/FindingStatus"
+          },
+          "finding_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Finding Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "finding_ids"
+        ],
+        "title": "SetFindingsStatusRequest"
+      },
+      "SetMetricsRequest": {
+        "properties": {
+          "metrics": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Metrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metrics"
+        ],
+        "title": "SetMetricsRequest"
+      },
       "Settings": {
         "properties": {
           "models": {
@@ -4699,6 +10340,9 @@
           "cache": {
             "$ref": "#/components/schemas/CacheSettings"
           },
+          "diagnosis": {
+            "$ref": "#/components/schemas/DiagnosisSettings"
+          },
           "env": {
             "additionalProperties": {
               "type": "string"
@@ -4711,6 +10355,144 @@
         "type": "object",
         "title": "Settings",
         "description": "Voicetest settings."
+      },
+      "SkillNotesRequest": {
+        "properties": {
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "notes"
+        ],
+        "title": "SkillNotesRequest"
+      },
+      "SkillRecord": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "revision": {
+            "$ref": "#/components/schemas/SkillRevisionRecord"
+          },
+          "files": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Files"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "revision",
+          "files"
+        ],
+        "title": "SkillRecord"
+      },
+      "SkillRevisionRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id"
+          },
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "content_hash": {
+            "type": "string",
+            "title": "Content Hash"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "agent_id",
+          "number",
+          "content_hash"
+        ],
+        "title": "SkillRevisionRecord"
+      },
+      "SkippedChange": {
+        "properties": {
+          "change": {
+            "$ref": "#/components/schemas/PromptChange"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "change",
+          "reason"
+        ],
+        "title": "SkippedChange"
+      },
+      "SplitFindingRequest": {
+        "properties": {
+          "evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Evidence Ids"
+          },
+          "root_cause": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Root Cause"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evidence_ids"
+        ],
+        "title": "SplitFindingRequest"
       },
       "StartCallRequest": {
         "properties": {
@@ -4839,6 +10621,17 @@
         "type": "object",
         "title": "StartRunRequest",
         "description": "Request to start a test run."
+      },
+      "StopReason": {
+        "type": "string",
+        "enum": [
+          "fixed",
+          "not_reproduced",
+          "max_iterations",
+          "duplicate_candidate",
+          "cancelled"
+        ],
+        "title": "StopReason"
       },
       "SyncStatusResponse": {
         "properties": {
@@ -5062,7 +10855,8 @@
             "enum": [
               "simulated",
               "live",
-              "imported"
+              "imported",
+              "replay"
             ],
             "title": "Source Kind",
             "default": "simulated"
@@ -5167,6 +10961,38 @@
             },
             "type": "array",
             "title": "Events"
+          },
+          "dynamic_variables": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Dynamic Variables"
+          },
+          "source_result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Result Id"
+          },
+          "call_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Call Ref"
+          },
+          "source_metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Source Metadata"
           }
         },
         "type": "object",
@@ -5322,6 +11148,17 @@
               }
             ],
             "title": "Description"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
           }
         },
         "type": "object",
@@ -5407,6 +11244,17 @@
               }
             ],
             "title": "Graph Json"
+          },
+          "base_version_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Base Version Id"
           }
         },
         "type": "object",
@@ -5472,6 +11320,20 @@
       },
       "UpdatePromptRequest": {
         "properties": {
+          "prompt_text": {
+            "type": "string",
+            "title": "Prompt Text"
+          },
+          "anchor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Anchor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "node_id": {
             "anyOf": [
               {
@@ -5481,11 +11343,8 @@
                 "type": "null"
               }
             ],
-            "title": "Node Id"
-          },
-          "prompt_text": {
-            "type": "string",
-            "title": "Prompt Text"
+            "title": "Node Id",
+            "description": "Deprecated: use anchor."
           },
           "transition_target_id": {
             "anyOf": [
@@ -5496,7 +11355,20 @@
                 "type": "null"
               }
             ],
-            "title": "Transition Target Id"
+            "title": "Transition Target Id",
+            "description": "Deprecated: use anchor."
+          },
+          "edge_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edge Id",
+            "description": "Deprecated: use anchor."
           }
         },
         "type": "object",
@@ -5504,7 +11376,7 @@
           "prompt_text"
         ],
         "title": "UpdatePromptRequest",
-        "description": "Request to update a prompt (general, node, or transition).\n\n- node_id=None: updates source_metadata.general_prompt\n- node_id set, transition_target_id=None: updates node's state_prompt\n- node_id set, transition_target_id set: updates transition condition value"
+        "description": "Request to replace the text an anchor points at.\n\nThe flat node_id / transition_target_id / edge_id fields are the deprecated form:\nno node_id means the general prompt, an edge field means that edge's condition,\notherwise the node's prompt."
       },
       "UpdateSnippetRequest": {
         "properties": {
@@ -5541,6 +11413,26 @@
         "type": "object",
         "title": "UpdateStartSpeakerRequest",
         "description": "Request to set an agent's start speaker override; None defers to the template."
+      },
+      "UsageReport": {
+        "properties": {
+          "phases": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PhaseUsage"
+            },
+            "type": "object",
+            "title": "Phases"
+          },
+          "total": {
+            "$ref": "#/components/schemas/PhaseUsage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "phases",
+          "total"
+        ],
+        "title": "UsageReport"
       },
       "ValidationError": {
         "properties": {
