@@ -341,10 +341,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#v059-diagnose-and-fix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        v0.59 — Diagnose and fix
       
     </span>
   </a>
@@ -1346,10 +1346,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#v059-diagnose-and-fix" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        v0.59 — Diagnose and fix
       
     </span>
   </a>
@@ -1686,8 +1686,26 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>User-facing changes by release. For the full commit log, see the <a href="https://github.com/voicetestdev/voicetest/releases">GitHub releases</a>.</p>
-<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="v059-diagnose-and-fix">v0.59 — Diagnose and fix<a class="headerlink" href="#v059-diagnose-and-fix" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>The agent list updates itself.</strong> Agents created, renamed or deleted through the REST API appear in the web UI's sidebar without reloading, over a new <code>/api/agents/ws</code> WebSocket that sends <code>agents_changed</code>.</li>
+<li>Live transcripts in run results, chats and calls stay scrolled to the newest message until you scroll up, and follow again once you scroll back to the bottom. Calls didn't auto-scroll before.</li>
+<li><strong>Run settings apply to web UI runs.</strong> Max turns, turn timeout, flow judge, streaming, audio eval, pattern engine, verbose and test-model precedence from Settings were ignored for runs started in the web UI, which always used the built-in defaults (for example 50 max turns). Any run option a request doesn't set now comes from Settings.</li>
+<li>The light/dark slider in the sidebar is replaced by a <strong>Theme</strong> choice under Settings → Appearance: Light, Dark or System. System follows the operating system's setting live and is the default; an earlier Light or Dark choice is kept.</li>
+<li><strong>Agent and test models now win over global models by default.</strong> An agent's own model and a test's <code>llm_model</code> are used when set, and the global models in Settings fill in when they aren't. The old <code>test_model_precedence</code> setting is replaced by <code>global_model_precedence</code> (default off); turn it on — "Use these models even when an agent or test sets its own" in Settings — to restore the previous behavior. Text chats and live calls now follow the same rule. An existing <code>test_model_precedence</code> line in <code>settings.toml</code> is ignored.</li>
+<li>The agent view's Model row shows the agent's own model (editable), whether it's in use, and the global or default model actually used, struck through when it isn't.</li>
+<li><strong>Start a run while another is going.</strong> The Tests tab's Run All, Run Selected and per-test Run buttons, and the Parallel picker, no longer lock while a run is in progress. The new run opens in the Runs tab; earlier runs keep going and show their progress in the runs list.</li>
+<li>Creating an agent from a file that isn't valid JSON reports "Invalid JSON: …" again; the message had been replaced by the bare parser error.</li>
+<li>Chat replies stream into the chat view again; every streamed token failed with a TypeError and the chat showed an error instead.</li>
+<li>The terminal UI (<code>voicetest run -i</code> / <code>voicetest tui</code>) no longer crashes when it lists tests, and results attach to the right test.</li>
+<li>Replays, fix-loop attempts and other conversation runs now pick the agent model the same way test runs do: the agent's own model wins unless global precedence is on, and the default model is used when nothing is configured.</li>
+<li>The MLX text-to-speech backend works with livekit-agents 1.x; it had failed every synthesis. MLX speech-to-text accepts a single audio frame and deletes its temporary WAV files.</li>
+<li><code>GET /api/calls/{id}</code> returns an empty transcript instead of a 500 error for calls with no stored transcript.</li>
+<li>A newly created run reports <code>started_at</code> as an ISO string, the same as every other run response.</li>
+<li>Coverage no longer records an empty edge id for transitions that have no id.</li>
+<li><code>voicetest smoke-test --model</code> uses that model for the agent, simulator and judge even when the demo agent or test names its own, and prints the error when the run fails.</li>
+<li>Model selection now happens in one place for every path: runs, replays, the fix loop, chat, live and simulated calls, diagnosis, decomposition and the CLI. Models set on <code>RunOptions</code> (or a CLI <code>--model</code> flag) are overrides for that run and win over agent, test and global models. <code>voicetest chat</code> now uses the agent's own model when it has one, and simulated calls use the test's <code>llm_model</code>.</li>
+<li>WebSockets for runs, calls and chats now connect to the port the web UI is served from. Previously they always used port 8000, so live updates didn't work when <code>voicetest serve</code> ran on another port.</li>
 <li><strong>The storage database URL is now read from <code>VOICETEST_DATABASE_URL</code> instead of <code>DATABASE_URL</code>.</strong> voicetest no longer picks up a <code>DATABASE_URL</code> set by another app in the same environment and runs its migrations against that database. If you store data in PostgreSQL, rename the variable before upgrading, or voicetest will fall back to the local DuckDB file. See <a href="../configuration/#environment-variables">Configuration</a>.</li>
 <li><strong>PostgreSQL URLs with a driver, such as <code>postgresql+psycopg://</code>, are now recognised as PostgreSQL.</strong> Previously they were treated like the local DuckDB file and every request shared one database session, so concurrent writes could fail.</li>
 <li><strong>Retell conversation flow exports use Retell's <code>model_config</code>.</strong> Exports and pushes to Retell now send <code>model_config</code> (<code>type</code>, <code>primary.model</code>, <code>temperature</code>) in place of <code>model_choice</code> and <code>model_temperature</code>, which Retell's API and SDK no longer accept; older files with <code>model_choice</code> are converted on export. Imports keep a flow's <code>model_config</code>. With no model set, exports use <code>gpt-4.1</code> instead of <code>gpt-4o</code>, which Retell no longer offers.</li>
@@ -1698,7 +1716,8 @@
 <li><strong>Revert an agent to an earlier version</strong> with <code>POST /api/agent-versions/{id}/revert</code> or <code>voicetest agent revert VERSION_ID</code>. The old content becomes a new version; for a linked agent the file is restored byte for byte.</li>
 <li><strong>Edits made to a linked agent file outside voicetest are kept in its history.</strong> When the file changes on disk, the next load records it as a <code>file</code> version before anything else is saved on top of it.</li>
 <li><strong>Saving to a linked agent file is atomic.</strong> voicetest writes a temporary file next to it and swaps it in, keeping the file's permissions, and refuses the save if the file changed on disk meanwhile (409) or if a change wouldn't survive exporting and re-importing the file (400). If voicetest crashes between writing the file and recording the version, the next load records the file as a <code>file</code> version.</li>
-<li><strong>Linked agents whose format voicetest can't write back are read-only.</strong> Saving to a linked agent file with no JSON exporter for its format (for example VAPI, LiveKit or XLSForm files) returns 400 with the reason, instead of failing partway. Edit the file directly.</li>
+<li><strong>Saving to a linked agent file changes only what you edited.</strong> voicetest applies the edit to the file as it is, so settings voicetest doesn't model (voice and call settings, knowledge bases, PII settings, tool URLs and headers, transfer options, node positions and so on) and the file's layout (a dashboard export's outer agent object, indentation) are kept. A save is refused if re-importing the result would differ from the edited agent in anything beyond the edit. Changing the model of a linked Retell or Telnyx agent now writes that model to the file.</li>
+<li><strong>Linked agents whose format voicetest can't write back are read-only.</strong> Saving to a linked agent file with no JSON exporter for its format (for example VAPI, LiveKit or XLSForm files, or files in voicetest's own graph format) returns 400 with the reason, instead of failing partway. The format is detected from the file's contents. Edit the file directly.</li>
 <li><code>PUT /api/agents/{id}</code> with <code>graph_json</code> or <code>default_model</code>, and <code>voicetest agent update --model</code>, now apply to the agent's current graph (for a linked agent, the file) instead of a stored copy that could be out of date. Pass <code>base_version_id</code> to have the request refused with 409 if the agent changed since that version. Invalid graphs return 400 instead of 404.</li>
 <li>Opening an agent whose stored graph predates the <code>node_type</code> field now fills it in and records a <code>migration</code> version, instead of returning 400 until <code>voicetest migrate-node-types</code> is run.</li>
 <li>Versions saved from the web UI are now recorded as created by <code>ui</code> instead of <code>api</code>; the UI identifies itself with an <code>X-Voicetest-Client: ui</code> header.</li>
