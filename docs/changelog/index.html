@@ -341,6 +341,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v060-stability-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.60 — Stability checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v059-diagnose-and-fix" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1346,6 +1357,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v060-stability-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.60 — Stability checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v059-diagnose-and-fix" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1686,6 +1708,12 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>User-facing changes by release. For the full commit log, see the <a href="https://github.com/voicetestdev/voicetest/releases">GitHub releases</a>.</p>
+<h2 id="v060-stability-checks">v0.60 — Stability checks<a class="headerlink" href="#v060-stability-checks" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Every agent tab starts with the same toolbar</strong>, at the same height and position, so switching tabs no longer moves the page. Headings that only repeated the tab name are gone. The Tests toolbar filters tests by name as you type (<strong>Esc</strong> clears it, and select-all picks only the matching tests), and its buttons are grouped into run settings, running and managing. The Metrics pass threshold sits in its toolbar. Back links on run, finding and history pages share one style. <strong>Metrics</strong> now comes after <strong>Tests</strong> in the tab order. The Runs, Metrics and Optimize tabs have no toolbar, so their content starts right under the tabs. The Runs list's <strong>Show fix runs</strong> toggle is removed: fix-loop runs open from their finding, and <code>voicetest runs list --include-fix-runs</code> still lists them.</li>
+<li>The status strip above the agent tabs is gone. The current version shows on the Agent tab's <strong>History</strong> button, running fix loops sit at the right end of the tab bar, and the judge model appears in the diagnosis model box, where it applies. Switching tabs no longer redraws them, and the selected tab no longer shifts its neighbours when it turns bold.</li>
+<li><strong>Stability checks.</strong> Run each test several times in one run and see whether it passes consistently: a <strong>Repeat</strong> selector on the Tests tab, <strong>Check stability</strong> in a run's Re-run menu, <code>voicetest run --repeat N</code>, and <code>repeat</code> in the API's run options. The run shows each test's passes out of its repeats, a Stable pass / Stable fail / Flaky verdict and the spread of each metric's score. Repeats bypass the LLM cache. Asking for the same test twice in one run now runs it once instead of leaving a result stuck as running.</li>
+</ul>
 <h2 id="v059-diagnose-and-fix">v0.59 — Diagnose and fix<a class="headerlink" href="#v059-diagnose-and-fix" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>The agent list updates itself.</strong> Agents created, renamed or deleted through the REST API appear in the web UI's sidebar without reloading, over a new <code>/api/agents/ws</code> WebSocket that sends <code>agents_changed</code>.</li>
