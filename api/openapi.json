@@ -3,7 +3,7 @@
   "info": {
     "title": "voicetest",
     "description": "Voice agent test harness API",
-    "version": "0.59"
+    "version": "0.60"
   },
   "paths": {
     "/api/health": {
@@ -9993,6 +9993,14 @@
             "description": "Number of tests to run at once",
             "default": 1
           },
+          "repeat": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Repeat",
+            "description": "Times to run each test, to check how stable its result is",
+            "default": 1
+          },
           "verbose": {
             "type": "boolean",
             "title": "Verbose",
@@ -10993,6 +11001,17 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Source Metadata"
+          },
+          "repeat_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Repeat Index"
           }
         },
         "type": "object",
