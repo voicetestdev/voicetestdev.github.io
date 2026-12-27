@@ -547,6 +547,8 @@
       
         
       
+        
+      
     
     
     
@@ -674,6 +676,34 @@
     
   
     Import call history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="recipes/diagnose-imported-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose imported calls
   
 
     
@@ -1179,7 +1209,7 @@
 <ul>
 <li><strong>Test any platform.</strong> Retell, VAPI, LiveKit, Bland, Telnyx, or custom — voicetest's <a href="architecture/#the-agentgraph-ir">unified AgentGraph IR</a> means one test suite runs against agents from any of them.</li>
 <li><strong><a href="features/#format-conversion">Convert between platforms</a></strong> without manual rewrites — import a Retell Conversation Flow, export to VAPI; import VAPI, export to LiveKit.</li>
-<li><strong><a href="features/#diagnosis-auto-fix">LLM-powered diagnosis</a></strong> identifies the root cause of a failed test and proposes a prompt fix, with a one-click "apply and re-run" loop.</li>
+<li><strong><a href="features/#diagnosis-findings">LLM-powered diagnosis</a></strong> identifies the root cause of a failed test or call and checks proposed prompt fixes by replaying recorded calls.</li>
 <li><strong><a href="features/#transcript-import-replay">Replay production calls</a></strong> against the agent's current graph to detect drift before users notice.</li>
 <li><strong><a href="features/#audio-evaluation">Audio evaluation</a></strong> catches what text-only judges miss — TTS/STT round-trip checks for digit-reading and pronunciation issues.</li>
 <li><strong><a href="recipes/ci-github-actions/">Run anywhere</a></strong> — CLI, Web UI, REST API, GitHub Actions, or as a Claude Code plugin.</li>
@@ -1246,7 +1276,7 @@
 <tr>
 <td>Web UI</td>
 <td><code>voicetest serve</code></td>
-<td>Visual iteration, side-by-side run comparison, diagnosis</td>
+<td>Visual iteration, run history, findings and fix loops</td>
 </tr>
 <tr>
 <td>CLI</td>

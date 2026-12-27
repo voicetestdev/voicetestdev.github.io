@@ -445,6 +445,8 @@
       
         
       
+        
+      
     
     
     
@@ -572,6 +574,34 @@
     
   
     Import call history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/diagnose-imported-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose imported calls
   
 
     
@@ -1253,7 +1283,14 @@
 </tr>
 </tbody>
 </table>
-<p>Each role can be configured independently in <code>settings.toml</code>, in <code>RunOptions</code>, or per test case (when <code>test_model_precedence</code> is enabled).</p>
+<p>Each role can be configured independently. For every role, voicetest picks the model in this order:</p>
+<ol>
+<li>A model chosen for this run: <code>RunOptions(agent_model=...)</code> and friends, or a <code>--model</code> flag on the CLI.</li>
+<li>The agent's own model (<code>default_model</code>, usually from the imported config) for the agent, or the test's <code>llm_model</code> for the simulator.</li>
+<li>The global model in <code>settings.toml</code>.</li>
+<li>The built-in default, <code>groq/llama-3.1-8b-instant</code>.</li>
+</ol>
+<p>Set <code>global_model_precedence = true</code> under <code>[run]</code> to swap steps 2 and 3, so the global models win over agent and test models. A model chosen for the run still wins.</p>
 <h2 id="quick-recommendations">Quick recommendations<a class="headerlink" href="#quick-recommendations" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1327,7 +1364,7 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">simulator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"gemini/gemini-1.5-flash"</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">judge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"anthropic/claude-3-5-haiku-20241022"</span>
 </code></pre></div>
-<p>Or per run via <code>RunOptions</code>:</p>
+<p>Or per run via <code>RunOptions</code>, which overrides agent, test and global models for that run:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">voicetest.models.test_case</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunOptions</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">options</span> <span class="o">=</span> <span class="n">RunOptions</span><span class="p">(</span>
@@ -1336,7 +1373,7 @@
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">judge_model</span><span class="o">=</span><span class="s2">"anthropic/claude-3-5-sonnet-20241022"</span><span class="p">,</span>
 <a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span>
 </code></pre></div>
-<p>Or per test case (requires <code>test_model_precedence = true</code> in run options):</p>
+<p>Or per test case, for the simulator (used unless <code>global_model_precedence</code> is on):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hard escalation case"</span><span class="p">,</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="nt">"user_prompt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span>

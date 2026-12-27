@@ -447,6 +447,8 @@
       
         
       
+        
+      
     
     
     
@@ -574,6 +576,34 @@
     
   
     Import call history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/diagnose-imported-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose imported calls
   
 
     
@@ -1365,7 +1395,7 @@
 </code></pre></div>
 <p><strong>Pre-commit hooks:</strong></p>
 <ul>
-<li><strong>Python</strong>: <code>ruff</code> (lint + auto-fix) and <code>ruff-format</code></li>
+<li><strong>Python</strong>: <code>ruff</code> (lint + auto-fix), <code>ruff-format</code>, and <code>basedpyright</code> (type checking)</li>
 <li><strong>TypeScript/Svelte</strong>: <code>svelte-check</code> and <code>tsc --noEmit</code></li>
 <li><strong>Markdown</strong>: <code>mdformat</code> with MkDocs support</li>
 <li><strong>General</strong>: trailing-whitespace, end-of-file-fixer, check-yaml, check-json</li>
@@ -1377,6 +1407,14 @@
 <li>2 blank lines after imports</li>
 <li>No relative parent imports (<code>from .. import</code> banned)</li>
 <li>No unused imports/variables</li>
+</ul>
+<p><strong>Type checking (basedpyright):</strong></p>
+<ul>
+<li><code>voicetest/</code> is checked in <code>strict</code> mode; <code>tests/</code> uses the same mode with the rules about unknown or missing annotations turned off, so tests still catch wrong argument types and unsafe <code>None</code> access.</li>
+<li>Run it with <code>uv run basedpyright</code>; CI runs the same command.</li>
+<li>Rows returned by <code>voicetest/storage</code> repositories are <code>TypedDict</code>s in <code>voicetest/storage/records.py</code>; use them rather than bare <code>dict</code>.</li>
+<li>Stubs for untyped dependencies live in <code>typings/</code> (a partial <code>dspy</code> stub, <code>re2</code>, <code>mlx_audio</code>). Add to them rather than casting at every call site.</li>
+<li>Prefer precise annotations; use <code>typing.cast</code> only at untyped boundaries (JSON, request bodies, third-party values). <code># pyright: ignore[rule]</code> must name the rule, and stale ignores are reported as errors.</li>
 </ul>
 <p><strong>TypeScript/Svelte style:</strong></p>
 <ul>
@@ -1467,6 +1505,9 @@
 <a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
 <a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="c1"># Lint</span>
 <a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>voicetest/<span class="w"> </span>tests/
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="c1"># Type check</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>uv<span class="w"> </span>run<span class="w"> </span>basedpyright
 </code></pre></div>
 <h2 id="livekit-cli">LiveKit CLI<a class="headerlink" href="#livekit-cli" title="Permanent link">&para;</a></h2>
 <p>LiveKit integration tests require the <code>lk</code> CLI tool for agent deployment and listing operations. Install it from https://docs.livekit.io/home/cli/cli-setup/</p>

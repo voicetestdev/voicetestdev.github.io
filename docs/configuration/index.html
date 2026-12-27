@@ -447,6 +447,8 @@
       
         
       
+        
+      
     
     
     
@@ -574,6 +576,34 @@
     
   
     Import call history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recipes/diagnose-imported-calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnose imported calls
   
 
     
@@ -1286,9 +1316,9 @@
 <td>Stream tokens as LLM generates</td>
 </tr>
 <tr>
-<td><code>test_model_precedence</code></td>
+<td><code>global_model_precedence</code></td>
 <td><code>false</code></td>
-<td>Test-level model overrides global model</td>
+<td>Global models override agent and test models</td>
 </tr>
 <tr>
 <td><code>pattern_engine</code></td>
@@ -1379,6 +1409,11 @@
 <a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
 <a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="k">[cache]</span>
 <a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="n">cache_backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disk"</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="k">[diagnosis]</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">score_tolerance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="n">max_calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">50</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="n">write_skill_to_disk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </code></pre></div>
 <table>
 <thead>
@@ -1408,6 +1443,11 @@
 <td><code>[cache]</code></td>
 <td><code>cache_backend</code>, <code>s3_bucket</code>, <code>s3_prefix</code>, <code>s3_region</code></td>
 <td>See <a href="../features/#llm-response-cache">Features: LLM response cache</a></td>
+</tr>
+<tr>
+<td><code>[diagnosis]</code></td>
+<td><code>score_tolerance</code> (0–1, default 0.1), <code>max_calls</code> (≥ 1, default 50), <code>write_skill_to_disk</code></td>
+<td>Largest score change counted as unchanged; most calls a fix loop or run diagnosis uses; write linked agents' improvement skills to disk. See <a href="../features/#fix-loops">Fix loops</a></td>
 </tr>
 </tbody>
 </table>
