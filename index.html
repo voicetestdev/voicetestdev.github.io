@@ -29,16 +29,7 @@ scripts: [/assets/site.js, /assets/hero.js]
     </div>
     <div class="hero-visual">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <ul class="hero-lanes" aria-hidden="true">
-        <li>Retell</li>
-        <li>VAPI</li>
-        <li>Bland</li>
-        <li>LiveKit</li>
-        <li>Telnyx</li>
-      </ul>
-      <div class="hero-node" aria-hidden="true"><img src="/favicon.svg" width="32" height="32" alt=""></div>
-      <span class="hero-ci" aria-hidden="true">CI</span>
-      <p class="sr-only">Agents from Retell, VAPI, Bland, LiveKit and Telnyx flow into voicetest and come out as pass or fail results in CI.</p>
+      <p class="sr-only">Real and simulated calls run through a graph of the agent's steps and land as pass or fail results at a release gate. When a real call fails at one step, it becomes a new test, that step's prompt is rewritten, the suite re-runs green and the new agent version passes the gate.</p>
     </div>
   </div>
 </section>
@@ -49,7 +40,7 @@ scripts: [/assets/site.js, /assets/hero.js]
       <h3>Open source</h3>
       <p>Apache 2.0. Runs on your machine or your CI runner with your own model keys.</p>
     </div>
-    <div class="pillar" data-flow="1.5">
+    <div class="pillar" data-flow="1.5" data-focus="real">
       <h3>Real calls in, fixes out</h3>
       <p>Import production call transcripts, replay them against your agent, and run a fix loop that tries a change and re-checks every call.</p>
     </div>
@@ -57,7 +48,7 @@ scripts: [/assets/site.js, /assets/hero.js]
       <h3>Simulated callers</h3>
       <p>Multi-turn conversations driven by an LLM caller, scored against your criteria with written reasoning.</p>
     </div>
-    <div class="pillar" data-flow="1.2" data-rate="3" data-focus="ci">
+    <div class="pillar" data-flow="2" data-focus="ci">
       <h3>Built for CI/CD</h3>
       <p>A single command with a non-zero exit code on failure. Works in GitHub Actions or any other pipeline.</p>
     </div>
