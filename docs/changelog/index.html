@@ -341,10 +341,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#v061-retell-and-livekit-fidelity" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        v0.61 — Retell and LiveKit fidelity
       
     </span>
   </a>
@@ -1368,10 +1368,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#unreleased" class="md-nav__link">
+  <a href="#v061-retell-and-livekit-fidelity" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Unreleased
+        v0.61 — Retell and LiveKit fidelity
       
     </span>
   </a>
@@ -1730,8 +1730,12 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <p>User-facing changes by release. For the full commit log, see the <a href="https://github.com/voicetestdev/voicetest/releases">GitHub releases</a>.</p>
-<h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
+<h2 id="v061-retell-and-livekit-fidelity">v0.61 — Retell and LiveKit fidelity<a class="headerlink" href="#v061-retell-and-livekit-fidelity" title="Permanent link">&para;</a></h2>
 <ul>
+<li><strong>The default model follows what you have.</strong> With nothing configured, voicetest uses <code>claudecode/sonnet</code> when the Claude Code CLI is installed and the run isn't in CI (<code>CI</code> is unset). Otherwise it uses the first provider key that is set: <code>OPENAI_API_KEY</code> (<code>openai/gpt-mini-latest</code>), <code>ANTHROPIC_API_KEY</code> (<code>anthropic/claude-haiku-latest</code>), then <code>GROQ_API_KEY</code> (<code>groq/openai/gpt-oss-20b</code>). The old default, <code>groq/llama-3.1-8b-instant</code>, is no longer offered by Groq. If you relied on the default and have Claude Code installed, or more than one provider key set, runs may now use a different model; set <code>[models]</code> in Settings to pin one.</li>
+<li><strong><code>voicetest run --model</code></strong> sets the agent, simulator and judge model for that run. Every run now prints the model it chose for each role and where it came from.</li>
+<li>When a run fails and the agent's or a test's own model needs an API key that isn't set, the error names the model and the key, and says how to run with another model.</li>
+<li>The bundled demo agents no longer name <code>gpt-4o</code> as their model, so <code>voicetest demo</code> runs on the default model.</li>
 <li><strong>Retell multi-prompt agents are no longer supported.</strong> Retell has retired them in favor of Conversation Flow: no new ones can be created, and existing ones can't be edited after February 1, 2027. Importing a Retell LLM file with <code>states</code> now fails with a pointer to Retell's <strong>Convert to conversation flow</strong>; import the converted agent instead. Single-prompt Retell LLM agents are still supported.</li>
 <li><strong>Single-prompt Retell LLM agents save and export correctly.</strong> The general prompt is stored once, as the general prompt, instead of also being copied into the agent's only node. Exporting no longer adds a <code>states</code> list, which Retell rejects on a single-prompt agent, and keeps <code>end_call</code> and <code>transfer_call</code> tools' types, transfer destinations and transfer options. Editing the condition on the edge to an end or transfer node, by hand or in a fix, now saves as that tool's description; before, saving the change was refused. <code>model_temperature</code> now round-trips. Exporting an agent with more than one conversation node to <code>retell-llm</code> fails with a message to use <code>retell-cf</code>.</li>
 <li><strong>End and transfer nodes speak the way Retell does.</strong> A Retell Conversation Flow end or transfer node says its line before hanging up or transferring only when <strong>Talk While Waiting</strong> (<code>speak_during_execution</code>) is on; with it off, it now ends or transfers silently instead of speaking its instruction anyway. Saving keeps the setting and the instruction text, and giving a silent node a prompt turns the setting on.</li>

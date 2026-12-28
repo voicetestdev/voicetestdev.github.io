@@ -1288,7 +1288,7 @@
 <li>A model chosen for this run: <code>RunOptions(agent_model=...)</code> and friends, or a <code>--model</code> flag on the CLI.</li>
 <li>The agent's own model (<code>default_model</code>, usually from the imported config) for the agent, or the test's <code>llm_model</code> for the simulator.</li>
 <li>The global model in <code>settings.toml</code>.</li>
-<li>The built-in default, <code>groq/llama-3.1-8b-instant</code>.</li>
+<li>The built-in default: <code>claudecode/sonnet</code> when the Claude Code CLI is installed and the run is not in CI (<code>CI</code> is unset). Otherwise it follows the first provider key that is set: <code>OPENAI_API_KEY</code> → <code>openai/gpt-mini-latest</code>, <code>ANTHROPIC_API_KEY</code> → <code>anthropic/claude-haiku-latest</code>, <code>GROQ_API_KEY</code> → <code>groq/openai/gpt-oss-20b</code>. With no key set it is <code>openai/gpt-mini-latest</code>.</li>
 </ol>
 <p>Set <code>global_model_precedence = true</code> under <code>[run]</code> to swap steps 2 and 3, so the global models win over agent and test models. A model chosen for the run still wins.</p>
 <h2 id="quick-recommendations">Quick recommendations<a class="headerlink" href="#quick-recommendations" title="Permanent link">&para;</a></h2>
@@ -1304,9 +1304,9 @@
 <tbody>
 <tr>
 <td><strong>Free / local development</strong></td>
-<td><code>groq/llama-3.1-8b-instant</code></td>
-<td><code>groq/llama-3.1-8b-instant</code></td>
-<td><code>groq/llama-3.1-8b-instant</code></td>
+<td><code>groq/openai/gpt-oss-20b</code></td>
+<td><code>groq/openai/gpt-oss-20b</code></td>
+<td><code>groq/openai/gpt-oss-20b</code></td>
 </tr>
 <tr>
 <td><strong>Highest quality</strong> (production CI)</td>

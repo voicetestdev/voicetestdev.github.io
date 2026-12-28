@@ -1270,7 +1270,7 @@
 <a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">            </span><span class="no">--all \</span>
 <a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">            </span><span class="no">--output run.json</span>
 <a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">        </span><span class="nt">env</span><span class="p">:</span>
-<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">          </span><span class="nt">GROQ_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.GROQ_API_KEY }}</span>
+<a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">          </span><span class="nt">OPENAI_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.OPENAI_API_KEY }}</span>
 <a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/upload-artifact@v4</span>
 <a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">        </span><span class="nt">if</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always()</span>
 <a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">        </span><span class="nt">with</span><span class="p">:</span>
@@ -1279,7 +1279,7 @@
 </code></pre></div>
 <h2 id="why-this-layout">Why this layout<a class="headerlink" href="#why-this-layout" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><code>paths</code> filter</strong> — the suite only runs when agent or tests change. Saves CI minutes and Groq tokens on unrelated PRs.</li>
+<li><strong><code>paths</code> filter</strong> — the suite only runs when agent or tests change. Saves CI minutes and LLM tokens on unrelated PRs.</li>
 <li><strong><code>uv tool install</code></strong> — voicetest installs in seconds (versus minutes for a full <code>pip install</code>). The setup-uv action caches the binary across runs.</li>
 <li><strong><code>--output run.json</code></strong> — the run artifact is uploaded on every CI run, including failures. You can download it and re-open in <code>voicetest serve</code> for a full UI investigation.</li>
 <li><strong><code>if: always()</code></strong> — uploads the artifact even if the test step failed, which is exactly when you need it most.</li>
@@ -1306,7 +1306,7 @@
 <a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">            </span><span class="no">--tests tests/receptionist.json \</span>
 <a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a><span class="w">            </span><span class="no">--all</span>
 <a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="w">        </span><span class="nt">env</span><span class="p">:</span>
-<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">          </span><span class="nt">GROQ_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.GROQ_API_KEY }}</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">          </span><span class="nt">OPENAI_API_KEY</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ secrets.OPENAI_API_KEY }}</span>
 </code></pre></div>
 <p><code>fail-fast: false</code> keeps every platform's job running even when one fails — you want to know whether a regression hits Retell only or all three.</p>
 <h2 id="required-repository-secrets">Required repository secrets<a class="headerlink" href="#required-repository-secrets" title="Permanent link">&para;</a></h2>
@@ -1319,12 +1319,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>GROQ_API_KEY</code></td>
-<td>Default judge / agent model provider. Free tier covers most CI volumes.</td>
+<td><code>OPENAI_API_KEY</code></td>
+<td>Default judge / agent model provider.</td>
 </tr>
 <tr>
-<td><code>OPENAI_API_KEY</code></td>
-<td>Optional. Use if your suite is configured for OpenAI models.</td>
+<td><code>ANTHROPIC_API_KEY</code></td>
+<td>Optional. Used as the default provider when no OpenAI key is set.</td>
 </tr>
 <tr>
 <td><code>RETELL_API_KEY</code></td>
