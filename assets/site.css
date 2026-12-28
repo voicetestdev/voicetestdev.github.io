@@ -346,47 +346,6 @@ h1 {
   height: 100%;
 }
 
-.hero-lanes {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 60px;
-  display: grid;
-  grid-template-rows: repeat(5, 1fr);
-  align-items: center;
-  list-style: none;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.hero-node {
-  position: absolute;
-  left: 55%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 0 40px rgba(0, 180, 216, .25);
-}
-
-.hero-ci {
-  position: absolute;
-  right: 3.4%;
-  top: var(--ci-top, 30%);
-  transform: translateY(-100%);
-  text-align: right;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-}
-
 .install {
   max-width: 420px;
 }
@@ -488,14 +447,6 @@ h1 {
 .frame:hover {
   border-color: rgba(0, 180, 216, .6);
   box-shadow: 0 0 0 1px rgba(0, 180, 216, .2), 0 0 28px rgba(0, 180, 216, .18);
-}
-
-.hero-ci {
-  transition: color .2s;
-}
-
-.hero-visual[data-focus="ci"] .hero-ci {
-  color: var(--text);
 }
 
 .pillars {
@@ -881,10 +832,6 @@ h1 {
 
   .hero-visual {
     aspect-ratio: 16 / 11;
-  }
-
-  .hero-lanes {
-    font-size: 11px;
   }
 
   .pillars {
