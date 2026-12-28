@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1426,17 +1426,17 @@
 <tr>
 <td><code>includes</code></td>
 <td>rule</td>
-<td>Substrings that <strong>must</strong> appear in the transcript</td>
+<td>Substrings the agent <strong>must</strong> say</td>
 </tr>
 <tr>
 <td><code>excludes</code></td>
 <td>rule</td>
-<td>Substrings that <strong>must not</strong> appear in the transcript</td>
+<td>Substrings the agent <strong>must not</strong> say</td>
 </tr>
 <tr>
 <td><code>patterns</code></td>
 <td>rule</td>
-<td>Regex patterns that must match somewhere in the transcript</td>
+<td>Patterns that must match something the agent said</td>
 </tr>
 </tbody>
 </table>
