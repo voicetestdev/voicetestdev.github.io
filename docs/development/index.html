@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -49,7 +49,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1500,14 +1500,16 @@
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="c1"># Run unit tests</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/unit
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c1"># Run integration tests (requires Ollama with qwen2.5:0.5b)</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>tests/integration
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="c1"># Lint</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>voicetest/<span class="w"> </span>tests/
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>
-<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="c1"># Type check</span>
-<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>uv<span class="w"> </span>run<span class="w"> </span>basedpyright
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="c1"># Run integration tests against the local service stack: LiveKit, whisper, kokoro,</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># and a llama.cpp server for the tests that need a real model</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>bash<span class="w"> </span>scripts/services.sh<span class="w"> </span>up
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-m<span class="w"> </span>stack<span class="w"> </span>tests/integration
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="c1"># Lint</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>uv<span class="w"> </span>run<span class="w"> </span>ruff<span class="w"> </span>check<span class="w"> </span>voicetest/<span class="w"> </span>tests/
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="c1"># Type check</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>uv<span class="w"> </span>run<span class="w"> </span>basedpyright
 </code></pre></div>
 <h2 id="livekit-cli">LiveKit CLI<a class="headerlink" href="#livekit-cli" title="Permanent link">&para;</a></h2>
 <p>LiveKit integration tests require the <code>lk</code> CLI tool for agent deployment and listing operations. Install it from https://docs.livekit.io/home/cli/cli-setup/</p>
@@ -1626,7 +1628,8 @@
 </ul>
 <p>The full tool-execution roadmap — mock-mode (consume <code>TestCase.tool_mocks</code>), live HTTP execution behind a flag, and result-driven branching — is tracked at <a href="https://github.com/voicetestdev/voicetest/issues/51">voicetestdev/voicetest#51</a>. When that work lands, <code>_evaluate_function_node</code> is the swap-in site for "step 1"; <code>_evaluate_transitions</code> keeps handling "step 2" unchanged.</p>
 <h3 id="retell-terminal-tool-conversion">Retell terminal-tool conversion<a class="headerlink" href="#retell-terminal-tool-conversion" title="Permanent link">&para;</a></h3>
-<p>When importing Retell LLM-format agents, terminal tools (<code>end_call</code>, <code>transfer_call</code>) are converted to proper CF node types during export rather than remaining as tools in the tools array:</p>
+<p>The Retell LLM importer supports single-prompt agents only and rejects files with <code>states</code>. It keeps the general prompt in source metadata, leaves its one conversation node (<code>main</code>) without a prompt, and turns each terminal tool (<code>end_call</code>, <code>transfer_call</code>) into an end or transfer node reached by one edge from <code>main</code>, whose condition is the tool's description. The Retell LLM exporter reverses this, writing each edge's condition back as the tool's description, and refuses graphs with more than one conversation node.</p>
+<p>When such an agent is exported to Conversation Flow, terminal tools become CF node types rather than remaining as tools in the tools array:</p>
 <ul>
 <li><code>end_call</code> tools become <code>type=end</code> nodes in the Conversation Flow.</li>
 <li><code>transfer_call</code> tools become <code>type=transfer_call</code> nodes with <code>transfer_destination</code> and <code>transfer_option</code>.</li>
@@ -1677,7 +1680,7 @@
 <a id="__codelineno-11-41" name="__codelineno-11-41" href="#__codelineno-11-41"></a>│   └── dist/                     # Built assets (bundled in package)
 <a id="__codelineno-11-42" name="__codelineno-11-42" href="#__codelineno-11-42"></a>├── tests/
 <a id="__codelineno-11-43" name="__codelineno-11-43" href="#__codelineno-11-43"></a>│   ├── unit/                     # Unit tests
-<a id="__codelineno-11-44" name="__codelineno-11-44" href="#__codelineno-11-44"></a>│   ├── integration/              # Integration tests (Ollama)
+<a id="__codelineno-11-44" name="__codelineno-11-44" href="#__codelineno-11-44"></a>│   ├── integration/              # Integration tests (service stack)
 <a id="__codelineno-11-45" name="__codelineno-11-45" href="#__codelineno-11-45"></a>│   └── fixtures/                 # Sample agent/test JSON for tests
 <a id="__codelineno-11-46" name="__codelineno-11-46" href="#__codelineno-11-46"></a>└── docs/
 </code></pre></div>

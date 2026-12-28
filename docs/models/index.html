@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -47,7 +47,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1321,10 +1321,10 @@
 <td><code>anthropic/claude-3-5-haiku</code></td>
 </tr>
 <tr>
-<td><strong>Fully offline</strong> (Ollama)</td>
-<td><code>ollama_chat/qwen2.5:14b</code></td>
-<td><code>ollama_chat/qwen2.5:7b</code></td>
-<td><code>ollama_chat/qwen2.5:14b</code></td>
+<td><strong>Fully offline</strong> (local server)</td>
+<td><code>llamafile/qwen2.5-14b</code></td>
+<td><code>llamafile/qwen2.5-7b</code></td>
+<td><code>llamafile/qwen2.5-14b</code></td>
 </tr>
 <tr>
 <td><strong>Claude Code passthrough</strong></td>
@@ -1387,7 +1387,7 @@
 <li><strong>LiteLLM format</strong> — voicetest uses <a href="https://docs.litellm.ai/docs/providers">LiteLLM</a> for all routing, so any provider LiteLLM supports works. Format: <code>provider/model-name</code>.</li>
 <li><strong>Vertex AI region</strong> — set <code>VERTEXAI_LOCATION=global</code> for newer Gemini models. See <a href="../configuration/#vertex-ai">Configuration: Vertex AI</a>.</li>
 <li><strong>Claude Code passthrough</strong> — use your existing Claude Code subscription instead of an API key. See <a href="../claude-code/">Claude Code Integration</a>.</li>
-<li><strong>Ollama for local</strong> — fully offline, free, and reproducible. Install <a href="https://ollama.ai/">Ollama</a>, pull the model, and use <code>ollama_chat/&lt;model&gt;</code> in voicetest. Bigger models give better quality at the cost of speed.</li>
+<li><strong>Local models</strong> — fully offline, free, and reproducible. Run any local model server LiteLLM supports and use its provider prefix in voicetest. The examples use llama.cpp's <code>llama-server</code> through LiteLLM's <code>llamafile/</code> provider (<code>LLAMAFILE_API_BASE</code> sets its URL). Bigger models give better quality at the cost of speed.</li>
 </ul>
 <h2 id="caching">Caching<a class="headerlink" href="#caching" title="Permanent link">&para;</a></h2>
 <p>Voicetest caches LLM responses by default to avoid redundant calls when re-running tests. This makes the same suite cheap to re-run. Disable per call with <code>--no-cache</code> or <code>no_cache = true</code> in run options. See <a href="../features/#llm-response-cache">Features: LLM response cache</a> for the disk and S3 backends.</p>
