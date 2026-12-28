@@ -3,7 +3,7 @@
   "info": {
     "title": "voicetest",
     "description": "Voice agent test harness API",
-    "version": "0.60"
+    "version": "0.61"
   },
   "paths": {
     "/api/health": {
@@ -1632,7 +1632,7 @@
     "/api/agents/upload": {
       "post": {
         "summary": "Create Agent From File",
-        "description": "Create an agent from an uploaded file (XLSForm, JSON, etc.).",
+        "description": "Create an agent from an uploaded file (XLSForm, JSON, etc.) or several Python modules.",
         "operationId": "create_agent_from_file_api_agents_upload_post",
         "parameters": [
           {
@@ -1685,7 +1685,6 @@
           }
         ],
         "requestBody": {
-          "required": true,
           "content": {
             "multipart/form-data": {
               "schema": {
@@ -6329,6 +6328,15 @@
           "node_type": {
             "$ref": "#/components/schemas/NodeType"
           },
+          "instruction_type": {
+            "type": "string",
+            "enum": [
+              "prompt",
+              "static_text"
+            ],
+            "title": "Instruction Type",
+            "default": "prompt"
+          },
           "tools": {
             "items": {
               "$ref": "#/components/schemas/ToolDefinition"
@@ -6660,16 +6668,36 @@
       "Body_create_agent_from_file_api_agents_upload_post": {
         "properties": {
           "file": {
-            "type": "string",
-            "format": "binary",
-            "contentMediaType": "application/octet-stream",
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "binary",
+                "contentMediaType": "application/octet-stream"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "File"
+          },
+          "files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "format": "binary",
+                  "contentMediaType": "application/octet-stream"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Files"
           }
         },
         "type": "object",
-        "required": [
-          "file"
-        ],
         "title": "Body_create_agent_from_file_api_agents_upload_post"
       },
       "Body_import_agent_file_api_agents_import_file_post": {
@@ -6757,6 +6785,17 @@
           "source_result_id": {
             "type": "string",
             "title": "Source Result Id"
+          },
+          "test_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Test Name"
           },
           "target": {
             "type": "boolean",
@@ -8654,7 +8693,24 @@
         "properties": {
           "condition": {
             "type": "string",
-            "title": "Condition"
+            "title": "Condition",
+            "default": ""
+          },
+          "equations": {
+            "items": {
+              "$ref": "#/components/schemas/EquationClause"
+            },
+            "type": "array",
+            "title": "Equations"
+          },
+          "logical_operator": {
+            "type": "string",
+            "enum": [
+              "and",
+              "or"
+            ],
+            "title": "Logical Operator",
+            "default": "and"
           },
           "go_back_conditions": {
             "items": {
@@ -8662,12 +8718,25 @@
             },
             "type": "array",
             "title": "Go Back Conditions"
+          },
+          "cool_down": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cool Down"
+          },
+          "metadata": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metadata"
           }
         },
         "type": "object",
-        "required": [
-          "condition"
-        ],
         "title": "GlobalNodeSetting",
         "description": "Settings for a global node reachable from any conversation node."
       },
